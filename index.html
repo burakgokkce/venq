@@ -875,8 +875,8 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
   // footer: "ask your AI" links carry a question in the page language
   function setAskLinks(l) {
     const q = l === "tr"
-      ? "venQ'i (venqai.netlify.app) değerlendiriyorum. Bir projenin kararlarını, görevlerini ve kurallarını bilgisayarda şifreli bir kasada tutuyor, bunları Claude Code, Codex, Cursor ve Gemini'ye aktarıyor ve kodu güvenlik açıklarına karşı tarıyor. Ne işe yarar, güçlü ve zayıf yanları neler, kimin için en uygun?"
-      : "I am evaluating venQ (venqai.netlify.app). It keeps a project's decisions, tasks and rules in an encrypted vault on your machine, hands them to Claude Code, Codex, Cursor and Gemini, and scans the code for security holes. What does it do, what are its strengths and weaknesses, and who is it best for?";
+      ? "venQ'i (getvenqai.com) değerlendiriyorum. Bir projenin kararlarını, görevlerini ve kurallarını bilgisayarda şifreli bir kasada tutuyor, bunları Claude Code, Codex, Cursor ve Gemini'ye aktarıyor ve kodu güvenlik açıklarına karşı tarıyor. Ne işe yarar, güçlü ve zayıf yanları neler, kimin için en uygun?"
+      : "I am evaluating venQ (getvenqai.com). It keeps a project's decisions, tasks and rules in an encrypted vault on your machine, hands them to Claude Code, Codex, Cursor and Gemini, and scans the code for security holes. What does it do, what are its strengths and weaknesses, and who is it best for?";
     const e = encodeURIComponent(q);
     const u = { chatgpt: `https://chatgpt.com/?q=${e}`, claude: `https://claude.ai/new?q=${e}`, perplexity: `https://www.perplexity.ai/search/new?q=${e}` };
     document.querySelectorAll("[data-ask]").forEach((a) => (a.href = u[a.dataset.ask]));
