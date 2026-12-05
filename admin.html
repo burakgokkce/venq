@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yönetim — venQ</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EDEFEA;--card:#F6F7F3;--ink:#0B0B0E;--ink2:#131419;--fg:#E9EDE5;--muted:#5A6058;--line:rgba(11,11,14,.11);--forest:#1E6B47;--signal:#8FE3A8;--amber:#B9852F;--rose:#C8524A;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--forest);outline-offset:2px;border-radius:6px}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:17px;text-decoration:none;color:inherit}
+.brand svg{width:26px;height:26px}
+.badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--signal);padding:3px 8px;border-radius:6px}
+.hdr-end{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer}
+.btn.ink{background:var(--ink);color:var(--fg);border-color:var(--ink)}
+select,input[type=search]{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px}
+h1{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}
+h2{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:12px}
+.row{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono);font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kpi b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.1;margin-top:6px}
+.kpi small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.funnel .step{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:12px;margin:9px 0}
+.bar{height:26px;background:rgba(11,11,14,.06);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--forest);border-radius:8px;min-width:2px}
+.funnel .n{text-align:right;font-weight:600}
+.funnel .n small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+svg.chart{width:100%;height:190px;display:block}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.list{list-style:none}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.list li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list li:last-child{border-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:500;color:var(--muted);font-size:12px;position:sticky;top:0;background:var(--card)}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.sel{background:rgba(30,107,71,.06)}
+.scroll{overflow:auto;max-height:520px}
+.av{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--fg);display:inline-grid;place-items:center;font-size:12px;font-weight:600;margin-right:8px;vertical-align:middle;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.yes{color:var(--forest);font-weight:600}.no{color:#B5BAB1}
+.pill{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:6px;background:rgba(11,11,14,.06)}
+.pill.web{background:rgba(30,107,71,.1);color:var(--forest)}
+.pill.cli{background:var(--ink);color:var(--signal)}
+.pill.system{background:rgba(185,133,47,.14);color:var(--amber)}
+.center{min-height:70vh;display:grid;place-items:center;text-align:center}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:36px;max-width:420px}
+.box .btn{width:100%;margin-top:10px;padding:12px}
+.err{color:var(--rose)}
+[hidden]{display:none!important}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.grid,.grid3{grid-template-columns:1fr}}
+@media (max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}.funnel .step{grid-template-columns:110px 1fr 56px}}
+.brand .bm{width:30px;height:30px;flex:none;box-sizing:border-box;padding:6px;border-radius:8px;background:linear-gradient(160deg,#23855a,#0c3624);color:#F2F3EF;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.wm{font-family:"Inter Tight",Inter,-apple-system,Helvetica,Arial,sans-serif;font-weight:600;font-size:21px;line-height:1;letter-spacing:-.03em}
+</style>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0/dist/umd/supabase.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html">
+      <svg class="bm" viewBox="5 5.5 54 54" fill="none" aria-hidden="true"><path fill="currentColor" d="M7 9.5C21.5 11.5 31 27 33.2 55 19.5 51 8.6 36 7 9.5Z"/><path fill="currentColor" fill-opacity=".42" d="M57 9.5C42.5 11.5 33 27 30.8 55 44.5 51 55.4 36 57 9.5Z"/></svg><span class="wm">venQ</span>
+  </a>
+    <span class="badge">admin</span>
+    <div class="hdr-end" id="who" hidden><span id="whoEmail"></span><button class="btn" id="signOut" type="button">Çıkış</button></div>
+  </header>
+
+  <section id="gate" class="center" hidden>
+    <div class="box">
+      <h1 style="font-size:38px">Yönetim paneli</h1>
+      <p class="muted" id="gateMsg" style="margin:10px 0 14px">Yönetici şifresini gir.</p>
+      <form id="pwForm" style="display:flex;gap:8px;justify-content:center">
+        <input type="password" id="pw" autocomplete="current-password" placeholder="Yönetici şifresi" aria-label="Yönetici şifresi" required maxlength="200"
+          style="border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;min-width:220px">
+        <button class="btn" type="button" id="pwShow" aria-pressed="false" aria-label="Şifreyi göster">Göster</button>
+        <button class="btn ink" type="submit" id="pwGo">Aç</button>
+      </form>
+    </div>
+  </section>
+
+  <main id="app" hidden>
+    <div class="row">
+      <div><h1>Genel bakış</h1><p class="muted" id="updated"></p></div>
+      <div style="display:flex;gap:8px">
+        <select id="range" aria-label="Zaman aralığı">
+          <option value="1">Son 24 saat</option><option value="7" selected>Son 7 gün</option><option value="30">Son 30 gün</option><option value="90">Son 90 gün</option>
+        </select>
+        <button class="btn" id="refresh" type="button">Yenile</button>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grid">
+      <div class="panel"><h2>Günlük</h2><svg class="chart" id="chart" role="img" aria-label="Günlük ziyaretçi ve kayıt"></svg>
+        <div class="legend"><span><i style="background:#C9CEC5"></i>Ziyaretçi</span><span><i style="background:var(--forest)"></i>Kayıt</span><span><i style="background:var(--ink)"></i>İndirme</span></div></div>
+      <div class="panel funnel"><h2>Huni</h2><div id="funnel"></div></div>
+    </div>
+
+    <div class="grid3">
+      <div class="panel"><h2>En çok tıklanan</h2><ul class="list" id="topClicks"></ul></div>
+      <div class="panel"><h2>CLI komutları</h2><ul class="list" id="topCli"></ul></div>
+      <div class="panel"><h2>Sayfalar ve kaynaklar</h2><ul class="list" id="topPages"></ul></div>
+    </div>
+
+    <div class="panel" style="margin-bottom:14px">
+      <div class="row" style="margin-bottom:10px"><h2 style="margin:0">Kullanıcılar <span class="muted mono" id="userCount"></span></h2>
+        <input type="search" id="userSearch" placeholder="E-posta ya da ad ara" aria-label="Kullanıcı ara"></div>
+      <div class="scroll"><table>
+        <thead><tr><th>Kullanıcı</th><th>Sağlayıcı</th><th>Kayıt</th><th>İndirdi</th><th>Terminal</th><th>İzin</th><th>Komut</th><th>En çok</th><th>Son görülme</th><th>Paket</th></tr></thead>
+        <tbody id="users"></tbody>
+      </table></div>
+    </div>
+
+    <div class="panel" style="margin-bottom:14px">
+      <div class="row" style="margin-bottom:10px"><h2 style="margin:0">Sürümler <span class="muted mono">indirme dosyaları</span></h2></div>
+      <div class="scroll"><table>
+        <thead><tr><th>Dosya</th><th>Platform</th><th>Boyut</th><th>Güncellendi</th></tr></thead>
+        <tbody id="rels"></tbody>
+      </table></div>
+      <form id="relForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center">
+        <select id="relName" aria-label="Hedef dosya"></select>
+        <input type="file" id="relFile" aria-label="Yüklenecek dosya" required>
+        <button class="btn" id="relGo" type="submit">Yükle</button>
+        <span class="muted" id="relMsg" role="status"></span>
+      </form>
+    </div>
+
+    <div class="panel" style="margin-bottom:40px">
+      <div class="row" style="margin-bottom:10px"><h2 style="margin:0">Olay akışı <span class="muted mono" id="evFilterLabel"></span></h2>
+        <div style="display:flex;gap:8px">
+          <select id="evSource" aria-label="Kaynak"><option value="">Tüm kaynaklar</option><option value="web">Site</option><option value="cli">CLI</option><option value="system">Sistem</option></select>
+          <input type="search" id="evSearch" placeholder="Olay ya da kullanıcı" aria-label="Olay ara">
+          <button class="btn" id="clearUser" type="button" hidden>Kullanıcı filtresini kaldır</button>
+        </div></div>
+      <div class="scroll"><table>
+        <thead><tr><th>Zaman</th><th>Kaynak</th><th>Olay</th><th>Kim</th><th>Sayfa</th><th>Ayrıntı</th></tr></thead>
+        <tbody id="events"></tbody>
+      </table></div>
+    </div>
+  </main>
+</div>
+
+<script>
+(() => {
+  const cfg = window.VENQ_CONFIG || {};
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const fmt = d => new Date(d).toLocaleString("tr-TR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  const ago = d => { if (!d) return "—"; const m = (Date.now() - new Date(d)) / 6e4; return m < 1 ? "şimdi" : m < 60 ? `${m | 0} dk önce` : m < 1440 ? `${(m / 60) | 0} sa önce` : `${(m / 1440) | 0} gün önce`; };
+  const NAMES = { page_view: "Sayfa görüntüleme", click: "Tıklama", signin_start: "Girişe tıkladı", signin: "Giriş yaptı", signup: "Kayıt oldu",
+    download: "İndirdi", cli_connected: "Terminali bağladı", cli_connect_failed: "Terminal bağlanamadı", admin_view: "Admin görüntüledi",
+    "cli.login": "CLI girişi (kurulum)", "cli.consent_on": "Kullanım izni verdi", "cli.consent_off": "Kullanım iznini kapattı" };
+  const label = n => NAMES[n] || n;
+
+  if (!cfg.supabaseUrl || !window.supabase) { document.body.innerHTML = "<p style='padding:40px'>config.js eksik.</p>"; return; }
+  // Same sign-in as the site (signed in there = signed in here); the panel itself
+  // is opened with the admin password, checked by the server (lk_admin_unlock).
+  try { Object.keys(localStorage).filter(k => k.startsWith("sb-")).forEach(k => localStorage.removeItem(k)); } catch (_) {}
+  // The panel has its own session (password sign-in of the owner account), kept apart
+  // from the site sign-in and only for this browser tab.
+  const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "lk-admin-auth", storage: window.sessionStorage } });
+
+  // "Çıkış" locks the panel and ends this tab's admin session; the site sign-in stays.
+  $("signOut").addEventListener("click", async () => { await sb.rpc("lk_admin_lock"); await sb.auth.signOut({ scope: "local" }); location.replace(location.pathname); });
+  $("pwShow").addEventListener("click", () => {
+    const show = $("pw").type === "password";
+    $("pw").type = show ? "text" : "password";
+    $("pwShow").textContent = show ? "Gizle" : "Göster";
+    $("pwShow").setAttribute("aria-pressed", String(show));
+    $("pwShow").setAttribute("aria-label", show ? "Şifreyi gizle" : "Şifreyi göster");
+    $("pw").focus();
+  });
+  $("pwForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const pw = $("pw").value;
+    $("pwGo").disabled = true; busy = true;
+    // One password: Supabase checks it for the owner account, then the panel checks it again (rate-limited).
+    const { data: cur } = await sb.auth.getSession();
+    if (!cur.session || (cur.session.user.email || "").toLowerCase() !== (cfg.adminEmail || "").toLowerCase()) {
+      const { error: se } = await sb.auth.signInWithPassword({ email: cfg.adminEmail, password: pw });
+      if (se) { busy = false; $("pw").value = ""; $("pwGo").disabled = false; $("gateMsg").innerHTML = `<span class="err">${esc(/rate|too many/i.test(se.message) ? "Çok fazla deneme; biraz sonra tekrar dene." : "Şifre yanlış (hesap girişi kabul etmedi).")}</span>`; return; }
+    }
+    const { data, error } = await sb.rpc("lk_admin_unlock", { p_password: pw });
+    $("pw").value = ""; $("pwGo").disabled = false; busy = false;
+    const msg = { wrong: "Şifre yanlış.", locked: "Çok fazla yanlış deneme; 15 dakika sonra tekrar dene.", not_admin: "Bu hesabın yönetici yetkisi yok." };
+    if (error || data !== "ok") { $("gateMsg").innerHTML = `<span class="err">${esc(error ? error.message : msg[data] || data)}</span>`; return; }
+    const { data: s } = await sb.auth.getSession(); boot(s.session);
+  });
+
+  let profiles = [], events = [], requests = {}, userFilter = null;
+  let busy = false;
+
+  async function boot(session) {
+    $("who").hidden = !session;
+    if (!session) { $("gate").hidden = false; $("app").hidden = true; $("pw").focus(); return; }
+    $("whoEmail").textContent = session.user.email;
+    const { data: isAdmin, error } = await sb.rpc("lk_is_admin");
+    if (error || !isAdmin) {
+      $("gate").hidden = false; $("app").hidden = true; $("pwForm").hidden = false;
+      $("gateMsg").textContent = "Yönetici şifresini gir.";
+      $("pw").focus();
+      return;
+    }
+    $("gate").hidden = true; $("app").hidden = false;
+    load();
+  }
+
+  // Release files people download from the account page (names come from config.js).
+  const RELS = [[cfg.appFile, "macOS uygulama"], [cfg.releaseFile, "macOS komut satırı"], [cfg.appFileWin, "Windows uygulama"], [cfg.releaseFileWin, "Windows komut satırı"]].filter(r => r[0]);
+  $("relName").innerHTML = RELS.map(([n, l]) => `<option value="${esc(n)}">${esc(l)} — ${esc(n)}</option>`).join("");
+  const size = b => b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+  async function loadRels() {
+    const { data, error } = await sb.storage.from(cfg.releaseBucket).list("", { limit: 100 });
+    const have = Object.fromEntries((data || []).map(o => [o.name, o]));
+    $("rels").innerHTML = RELS.map(([n, l]) => { const o = have[n];
+      return `<tr><td class="mono">${esc(n)}</td><td>${esc(l)}</td><td>${o ? size(o.metadata?.size || 0) : '<span class="err">yok</span>'}</td><td>${o ? esc(new Date(o.updated_at || o.created_at).toLocaleString("tr-TR")) : "–"}</td></tr>`; }).join("")
+      + (error ? `<tr><td colspan="4" class="err">${esc(error.message)}</td></tr>` : "");
+  }
+  $("relForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = $("relFile").files[0], name = $("relName").value;
+    if (!f) return;
+    if (!confirm(`${f.name} → ${name} olarak yayına alınsın mı? Kullanıcılar bundan sonra bu dosyayı indirir.`)) return;
+    $("relGo").disabled = true; $("relMsg").textContent = "Yükleniyor…";
+    const { error } = await sb.storage.from(cfg.releaseBucket).upload(name, f, { upsert: true, contentType: f.type || "application/octet-stream", cacheControl: "60" });
+    $("relGo").disabled = false;
+    $("relMsg").innerHTML = error ? `<span class="err">${esc(error.message)}</span>` : "Yüklendi.";
+    if (!error) { $("relFile").value = ""; loadRels(); }
+  });
+
+  async function load() {
+    loadRels();
+    const days = Number($("range").value);
+    const since = new Date(Date.now() - days * 864e5).toISOString();
+    const [p, e, rq] = await Promise.all([
+      sb.from("lk_profiles").select("*").order("created_at", { ascending: false }).limit(2000),
+      sb.from("lk_events").select("id,created_at,user_id,anon_id,source,name,path,props").gte("created_at", since).order("created_at", { ascending: false }).limit(20000),
+      sb.from("lk_plan_requests").select("user_id,plan").eq("status", "open"),
+    ]);
+    requests = Object.fromEntries((rq.data || []).map(r => [r.user_id, r.plan]));
+    if (p.error || e.error) { $("updated").innerHTML = `<span class="err">Veri alınamadı: ${esc((p.error || e.error).message)}</span>`; return; }
+    profiles = p.data; events = e.data;
+    $("updated").textContent = `Son güncelleme ${new Date().toLocaleTimeString("tr-TR")} · ${events.length} olay`;
+    render(days, since);
+  }
+
+  const uniq = (arr, f) => new Set(arr.map(f).filter(Boolean)).size;
+  function count(arr, f) { const m = new Map(); arr.forEach(x => { const k = f(x); if (k) m.set(k, (m.get(k) || 0) + 1); }); return [...m.entries()].sort((a, b) => b[1] - a[1]); }
+  function listHtml(rows, empty) { return rows.length ? rows.slice(0, 12).map(([k, v]) => `<li><span title="${esc(k)}">${esc(k)}</span><b>${v}</b></li>`).join("") : `<li class="muted">${empty}</li>`; }
+
+  function render(days, since) {
+    const byName = n => events.filter(e => e.name === n);
+    const visitors = uniq(byName("page_view"), e => e.anon_id);
+    const newUsers = profiles.filter(p => p.created_at >= since);
+    const dlUsers = new Set(byName("download").map(e => e.user_id).filter(Boolean));
+    const connected = new Set([...byName("cli_connected"), ...byName("cli.login")].map(e => e.user_id).filter(Boolean));
+    const cliUse = events.filter(e => e.source === "cli" && e.name.startsWith("cli.") && !["cli.login", "cli.consent_on", "cli.consent_off"].includes(e.name));
+    const activeCli = uniq(cliUse, e => e.user_id);
+    const signinStarters = uniq(byName("signin_start"), e => e.anon_id);
+
+    const kpi = (t, v, s) => `<div class="kpi"><span>${t}</span><b>${v}</b><small>${s}</small></div>`;
+    $("kpis").innerHTML = [
+      kpi("Ziyaretçi", visitors, `${byName("page_view").length} sayfa görüntüleme`),
+      kpi("Yeni kayıt", newUsers.length, `toplam ${profiles.length} kullanıcı`),
+      kpi("İndiren", dlUsers.size, `${byName("download").length} indirme`),
+      kpi("Terminal bağlayan", connected.size, "kurulumu tamamladı"),
+      kpi("Aktif CLI", activeCli, `${cliUse.length} komut (izinli)`),
+      kpi("Tıklama", byName("click").length, `${uniq(byName("click"), e => e.anon_id)} kişiden`),
+    ].join("");
+
+    const steps = [["Ziyaret", visitors], ["Girişe tıkladı", signinStarters], ["Kayıt oldu", newUsers.length], ["İndirdi", dlUsers.size], ["Terminali bağladı", connected.size], ["CLI kullanıyor", activeCli]];
+    const top = Math.max(1, steps[0][1]);
+    $("funnel").innerHTML = steps.map(([n, v], i) => {
+      const prev = i ? steps[i - 1][1] : v;
+      const rate = i && prev ? Math.round(v / prev * 100) + "%" : "";
+      return `<div class="step"><span>${n}</span><div class="bar"><i style="width:${(v / top * 100).toFixed(1)}%"></i></div><span class="n">${v}<small>${rate}</small></span></div>`;
+    }).join("");
+
+    // daily chart
+    const nDays = Math.max(1, days), buckets = [];
+    for (let i = nDays - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5); buckets.push(d.toISOString().slice(0, 10)); }
+    const series = buckets.map(day => ({
+      day,
+      v: uniq(events.filter(e => e.name === "page_view" && e.created_at.startsWith(day)), e => e.anon_id),
+      s: events.filter(e => e.name === "signup" && e.created_at.startsWith(day)).length,
+      d: events.filter(e => e.name === "download" && e.created_at.startsWith(day)).length,
+    }));
+    const W = 600, H = 190, pad = 22, max = Math.max(1, ...series.map(x => x.v), ...series.map(x => x.s), ...series.map(x => x.d));
+    const bw = (W - pad) / series.length;
+    let svg = `<line x1="${pad}" y1="${H - 20}" x2="${W}" y2="${H - 20}" stroke="rgba(11,11,14,.15)"/>
+      <text x="0" y="12" font-size="10" fill="#5A6058" font-family="JetBrains Mono">${max}</text>`;
+    series.forEach((x, i) => {
+      const bx = pad + i * bw, h = v => (v / max) * (H - 40);
+      svg += `<rect x="${bx + bw * .1}" y="${H - 20 - h(x.v)}" width="${bw * .8}" height="${h(x.v)}" rx="2" fill="#C9CEC5"><title>${x.day}: ${x.v} ziyaretçi, ${x.s} kayıt, ${x.d} indirme</title></rect>`;
+      if (x.s) svg += `<rect x="${bx + bw * .25}" y="${H - 20 - h(x.s)}" width="${bw * .25}" height="${h(x.s)}" rx="1" fill="#1E6B47"/>`;
+      if (x.d) svg += `<rect x="${bx + bw * .52}" y="${H - 20 - h(x.d)}" width="${bw * .25}" height="${h(x.d)}" rx="1" fill="#0B0B0E"/>`;
+      if (series.length <= 31 && (i % Math.ceil(series.length / 8) === 0)) svg += `<text x="${bx + bw / 2}" y="${H - 5}" font-size="10" text-anchor="middle" fill="#5A6058" font-family="JetBrains Mono">${x.day.slice(5)}</text>`;
+    });
+    $("chart").setAttribute("viewBox", `0 0 ${W} ${H}`);
+    $("chart").innerHTML = svg;
+
+    $("topClicks").innerHTML = listHtml(count(byName("click"), e => e.props && e.props.el), "Henüz tıklama yok");
+    $("topCli").innerHTML = listHtml(count(cliUse, e => e.name.replace(/^cli\./, "ctx ").replace(/\./g, " ")), "Henüz izinli CLI kullanımı yok");
+    const pages = count(byName("page_view"), e => e.path).map(([k, v]) => [k, v]);
+    const refs = count(byName("page_view"), e => e.props && e.props.ref).map(([k, v]) => ["↗ " + k, v]);
+    $("topPages").innerHTML = listHtml([...pages, ...refs], "Henüz ziyaret yok");
+
+    renderUsers();
+    renderEvents();
+  }
+
+  function userRow(p) {
+    const mine = events.filter(e => e.user_id === p.id);
+    const cmds = mine.filter(e => e.source === "cli" && !["cli.login", "cli.consent_on", "cli.consent_off"].includes(e.name));
+    const topCmd = count(cmds, e => e.name.replace(/^cli\./, "")).slice(0, 1).map(([k]) => k)[0] || "—";
+    const dl = mine.some(e => e.name === "download"), cn = mine.some(e => e.name === "cli_connected" || e.name === "cli.login");
+    const ini = esc((p.full_name || p.email || "?").trim()[0].toUpperCase());
+    const av = p.avatar_url && /^https:\/\//.test(p.avatar_url) ? `<img src="${esc(p.avatar_url)}" alt="" referrerpolicy="no-referrer">` : ini;
+    return `<tr data-user="${esc(p.id)}" class="${userFilter === p.id ? "sel" : ""}">
+      <td><span class="av">${av}</span><b>${esc(p.full_name || "")}</b> <span class="muted">${esc(p.email || "")}</span></td>
+      <td>${esc(p.provider || "")}</td><td>${fmt(p.created_at)}</td>
+      <td class="${dl ? "yes" : "no"}">${dl ? "Evet" : "—"}</td><td class="${cn ? "yes" : "no"}">${cn ? "Evet" : "—"}</td>
+      <td class="${p.usage_consent ? "yes" : "no"}">${p.usage_consent ? "Açık" : "—"}</td>
+      <td>${cmds.length}</td><td class="mono">${esc(topCmd)}</td><td>${ago(p.last_seen_at)}</td>
+      <td>${planCell(p)}</td></tr>`;
+  }
+  // Plans are switched on by hand for now: one month per change.
+  const PLAN = { free: "Ücretsiz", starter: "Başlangıç", pro: "Pro", unlimited: "Sınırsız" };
+  function planCell(p) {
+    const cur = p.plan || "free", req = requests[p.id];
+    const until = p.plan_until ? ` <span class="muted">→ ${fmt(p.plan_until)}</span>` : "";
+    return `<select data-plan-user="${esc(p.id)}" aria-label="Paket">${Object.entries(PLAN).map(([k, v]) => `<option value="${k}"${k === cur ? " selected" : ""}>${v}</option>`).join("")}</select>${until}`
+      + (req ? ` <b class="yes" title="Açık talep">talep: ${esc(PLAN[req])}</b>` : "");
+  }
+  document.addEventListener("click", e => { if (e.target.closest("select[data-plan-user]")) e.stopPropagation(); }, true);
+  document.addEventListener("change", async e => {
+    const sel = e.target.closest("select[data-plan-user]");
+    if (!sel) return;
+    const plan = sel.value, months = plan === "starter" || plan === "pro" ? 1 : 0;
+    if (!confirm(plan === "free" ? "Paketi kapatıp ücretsize döndür?" : plan === "unlimited" ? "Süresiz sınırsız plan açılsın mı?" : `${PLAN[plan]} paketi 1 ay için açılsın mı?`)) { renderUsers(); return; }
+    const { error } = await sb.rpc("lk_admin_set_plan", { p_user: sel.dataset.planUser, p_plan: plan, p_months: months });
+    if (error) { alert("Paket değiştirilemedi: " + error.message); }
+    await load();
+  });
+  function renderUsers() {
+    const q = $("userSearch").value.trim().toLowerCase();
+    const rows = profiles.filter(p => !q || (p.email || "").includes(q) || (p.full_name || "").toLowerCase().includes(q));
+    $("userCount").textContent = `${rows.length}`;
+    $("users").innerHTML = rows.map(userRow).join("") || `<tr><td colspan="10" class="muted">Henüz kullanıcı yok</td></tr>`;
+  }
+  function renderEvents() {
+    const q = $("evSearch").value.trim().toLowerCase(), src = $("evSource").value;
+    const email = Object.fromEntries(profiles.map(p => [p.id, p.email]));
+    const rows = events.filter(e => (!src || e.source === src) && (!userFilter || e.user_id === userFilter) &&
+      (!q || e.name.includes(q) || label(e.name).toLowerCase().includes(q) || (email[e.user_id] || "").includes(q))).slice(0, 400);
+    $("clearUser").hidden = !userFilter;
+    $("evFilterLabel").textContent = userFilter ? `· ${email[userFilter] || ""}` : "";
+    $("events").innerHTML = rows.map(e => `<tr><td>${fmt(e.created_at)}</td><td><span class="pill ${esc(e.source)}">${esc(e.source)}</span></td>
+      <td>${esc(label(e.name))}</td><td>${esc(email[e.user_id] || (e.anon_id ? "ziyaretçi " + e.anon_id.slice(0, 6) : "—"))}</td>
+      <td class="mono">${esc(e.path || "")}</td><td class="mono muted">${esc(e.props && Object.keys(e.props).length ? JSON.stringify(e.props) : "")}</td></tr>`).join("")
+      || `<tr><td colspan="6" class="muted">Bu aralıkta olay yok</td></tr>`;
+  }
+
+  $("range").addEventListener("change", load);
+  $("refresh").addEventListener("click", load);
+  $("userSearch").addEventListener("input", renderUsers);
+  $("evSearch").addEventListener("input", renderEvents);
+  $("evSource").addEventListener("change", renderEvents);
+  $("users").addEventListener("click", e => { const tr = e.target.closest("tr[data-user]"); if (!tr) return; userFilter = userFilter === tr.dataset.user ? null : tr.dataset.user; renderUsers(); renderEvents(); });
+  $("clearUser").addEventListener("click", () => { userFilter = null; renderUsers(); renderEvents(); });
+  setInterval(() => { if (!$("app").hidden && document.visibilityState === "visible") load(); }, 60000);
+
+  sb.auth.getSession().then(({ data }) => boot(data.session));
+  sb.auth.onAuthStateChange((ev, s) => { if (!busy && (ev === "SIGNED_IN" || ev === "SIGNED_OUT")) boot(s); });
+})();
+</script>
+</body>
+</html>

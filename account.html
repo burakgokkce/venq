@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — venQ</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EDEFEA">
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EDEFEA;--card:#F6F7F3;--ink:#0B0B0E;--ink2:#131419;--fg:#E9EDE5;--muted:#5A6058;--muted-d:#8C9389;--line:rgba(11,11,14,.11);--line-d:rgba(233,237,229,.11);--forest:#1E6B47;--signal:#8FE3A8;--rose:#C8524A;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--forest);outline-offset:3px;border-radius:6px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;max-width:1100px;width:100%;margin:0 auto}
+.top-end{display:flex;gap:10px;align-items:center}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:18px;text-decoration:none}
+.brand svg{width:28px;height:28px}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;padding:2px;font-family:var(--mono);font-size:11px}
+.lang button{background:none;border:0;color:inherit;opacity:.55;padding:5px 9px;border-radius:8px;cursor:pointer;font:inherit}
+.lang button[aria-pressed="true"]{opacity:1;background:rgba(11,11,14,.07)}
+main{display:grid;place-items:center;padding:24px}
+.card{width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px;box-shadow:0 30px 70px -40px rgba(11,11,14,.45)}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--forest)}
+h1{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1;margin:14px 0 10px}
+h1 em{font-style:italic;color:var(--forest)}
+p.lead{color:var(--muted);margin-bottom:28px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-radius:12px;padding:13px 18px;font:600 15px var(--sans);border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;margin-bottom:10px;text-decoration:none;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 20px -14px rgba(11,11,14,.5)}
+.btn svg{width:18px;height:18px}
+.btn.ink{background:var(--ink);color:var(--fg);border-color:var(--ink)}
+.btn.forest{background:var(--forest);color:#F3F7F1;border-color:var(--forest)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.fine{font-size:13px;color:var(--muted);margin-top:18px}
+.notice{font-size:14px;border-radius:12px;padding:12px 14px;margin-bottom:18px;border:1px solid var(--line);background:#fff}
+.notice.err{border-color:rgba(200,82,74,.35);color:var(--rose)}
+.notice.ok{border-color:rgba(30,107,71,.35);color:var(--forest)}
+.who{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:20px;font-size:14px}
+.who b{font-weight:600;word-break:break-all}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
+pre{font-family:var(--mono);font-size:12.5px;line-height:1.9;background:var(--ink);color:#B8BFB4;border-radius:14px;padding:16px 18px;margin-top:16px;overflow-x:auto}
+pre .p{color:var(--signal);user-select:none}
+[hidden]{display:none!important}
+.steps{list-style:none;margin-top:22px;counter-reset:st}
+.steps li{position:relative;padding:0 0 22px 46px;border-left:1px solid var(--line);margin-left:15px}
+.steps li:last-child{border-left-color:transparent;padding-bottom:4px}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:-16px;top:-2px;width:31px;height:31px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font:600 13px var(--mono)}
+.steps li.done::before{content:"✓";background:var(--forest);color:#F3F7F1;border-color:var(--forest)}
+.steps h3{font-size:16px;font-weight:600;margin-bottom:3px}
+.steps p{font-size:14px;color:var(--muted);margin-bottom:8px}
+.cmd{position:relative;margin:0}
+.cmd pre{margin-top:6px;padding-right:84px;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.08);color:#E9EDE5;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:4px 9px;font:500 11.5px var(--mono);cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.16)}
+.steps .btn{margin:6px 0 0}
+.more{display:inline-block;margin-top:8px;font-size:14px;color:var(--forest);font-weight:600}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:24px}
+.appdl{display:flex;justify-content:space-between;align-items:center;gap:20px;border:1px solid var(--line, rgba(0,0,0,.12));border-radius:16px;padding:18px 20px;margin:18px 0 8px;flex-wrap:wrap}
+.appdl h3{margin-bottom:4px}
+.appdl p{max-width:440px}
+.appdl-b{display:grid;gap:6px;justify-items:end}
+.appdl-b small{opacity:.6;font-size:12px}
+.or{margin:22px 0 4px;opacity:.6}
+.appnote{flex-basis:100%;font-size:12.5px;opacity:.7;margin-top:-4px}
+.card.wide{max-width:820px}
+.prof{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.av{width:68px;height:68px;border-radius:50%;background:var(--forest);color:#F3F7F1;display:grid;place-items:center;font:600 26px var(--sans);overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+.prof-id{flex:1;min-width:220px}
+.prof-id h1{font-size:40px;margin:6px 0 4px}
+.sub{color:var(--muted);font-size:14px;word-break:break-all}.sub .dot{margin:0 6px}
+.sub2{color:var(--muted);font-size:13px}.sub2 b{color:var(--ink);font-weight:500}
+.prof-end{display:grid;justify-items:end;gap:8px}
+.pill{font:600 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(30,107,71,.12);color:var(--forest)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;font:500 14px var(--sans);color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--forest)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font:400 30px/1.1 var(--serif)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.bar{height:6px;border-radius:99px;background:rgba(11,11,14,.08);margin:14px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--forest);transition:width .6s}
+.bar.out i{background:var(--rose)}
+.fine0{font-size:13px;color:var(--muted);margin-top:8px}
+.h3{font-size:15px;font-weight:600;margin:24px 0 8px}
+.act{list-style:none;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.act li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;font-size:13.5px;border-top:1px solid var(--line)}
+.act li:first-child{border-top:0}
+.act li span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.act .empty{color:var(--muted)}
+.row2{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.row2 .btn{width:auto;flex:1;margin:0}
+.dls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dl{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column}
+.dl.me{border-color:rgba(30,107,71,.5);box-shadow:0 0 0 3px rgba(30,107,71,.1)}
+.dl-h{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.dl-h svg{width:28px;height:28px;flex:none}
+.dl-h h3{font-size:17px}.dl-h small{color:var(--muted);font-size:12.5px}
+.rec{margin-left:auto;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--forest)}
+.dl .btn{margin-bottom:8px}
+.dl .appnote{font-size:12.5px;color:var(--muted);margin-top:4px}
+details.cli{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+details.cli summary{cursor:pointer;font-weight:600;font-size:14px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.plan.cur{border-color:var(--forest);box-shadow:0 0 0 3px rgba(30,107,71,.1)}
+.plan .price{font:400 34px var(--serif);margin:6px 0 2px}.plan .price small{font:400 13px var(--sans);color:var(--muted)}
+.plan p{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+.plan .btn{margin:0}
+.plan{position:relative}.plan .launch{display:inline-block;margin-bottom:8px;padding:3px 9px;border-radius:999px;background:rgba(30,107,71,.1);color:var(--forest);font-size:11.5px;font-weight:600}
+.plan .price s{font-size:18px;color:var(--muted);margin-right:6px;vertical-align:.35em}
+.plan .feat{list-style:none;margin:0 0 14px;padding:10px 0 0;border-top:1px solid var(--line);font-size:13px;display:grid;gap:6px}
+.plan .feat li::before{content:"✓ ";color:var(--forest);font-weight:600}
+.contact{margin-top:14px;border:1px solid var(--forest);border-radius:14px;padding:16px 18px;background:#fff}
+.contact h4{font:400 22px var(--serif);margin-bottom:6px}.contact p{font-size:13.5px;color:var(--muted);margin:4px 0 12px}.contact .btn{margin:0}
+.tog{display:flex;gap:12px;align-items:center;cursor:pointer;font-size:15px}
+.tog input{position:absolute;opacity:0}
+.tog span{width:40px;height:23px;border-radius:99px;background:rgba(11,11,14,.18);position:relative;flex:none;transition:background .2s}
+.tog span::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:left .2s}
+.tog input:checked+span{background:var(--forest)}.tog input:checked+span::after{left:20px}
+.tog input:focus-visible+span{outline:2px solid var(--forest);outline-offset:2px}
+.kv{list-style:none;margin-top:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.kv li{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-top:1px solid var(--line);font-size:13.5px}.kv li:first-child{border-top:0}
+.kv span{color:var(--muted)}.kv b{font-weight:500;text-align:right}
+@media (max-width:720px){.card{padding:26px 20px}.stats{grid-template-columns:1fr 1fr}.dls,.plans{grid-template-columns:1fr}.prof-end{justify-items:start}.prof-id h1{font-size:32px}}
+.brand .bm{width:30px;height:30px;flex:none;box-sizing:border-box;padding:6px;border-radius:8px;background:linear-gradient(160deg,#23855a,#0c3624);color:#F2F3EF;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.wm{font-family:"Inter Tight",Inter,-apple-system,Helvetica,Arial,sans-serif;font-weight:600;font-size:21px;line-height:1;letter-spacing:-.03em}
+.perks{list-style:none;display:grid;gap:9px;margin:22px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.perks li{position:relative;padding-left:28px;font-size:14px;color:var(--ink)}
+.perks li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:6px;background:rgba(30,107,71,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.6 2.5L13 6.4' fill='none' stroke='%231E6B47' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+body{background:radial-gradient(900px 520px at 50% 38%,rgba(143,227,168,.22),transparent 70%),var(--paper)}
+.card{position:relative;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 40px 80px -44px rgba(11,11,14,.5)}
+</style>
+<script src="config.js"></script>
+<script src="track.js"></script>
+<script src="account-chip.js?v=4"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0/dist/umd/supabase.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="venQ home">
+    <svg class="bm" viewBox="5 5.5 54 54" fill="none" aria-hidden="true"><path fill="currentColor" d="M7 9.5C21.5 11.5 31 27 33.2 55 19.5 51 8.6 36 7 9.5Z"/><path fill="currentColor" fill-opacity=".42" d="M57 9.5C42.5 11.5 33 27 30.8 55 44.5 51 55.4 36 57 9.5Z"/></svg><span class="wm">venQ</span>
+  </a>
+  <div class="top-end" data-account-slot>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="card" id="card">
+    <div id="msg" class="notice" hidden role="status"></div>
+
+    <section id="signedOut">
+      <span class="mono" data-t="kicker">Account</span>
+      <h1 data-t-html="title">Sign in to <em>install.</em></h1>
+      <p class="lead" data-t="lead">venQ is free to start. Sign in with Google or GitHub to download it and connect your terminal.</p>
+      <button class="btn" type="button" data-provider="google">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.9z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>
+        <span data-t="google">Continue with Google</span>
+      </button>
+      <button class="btn ink" type="button" data-provider="github">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.3-3.3c-.2-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2a4.7 4.7 0 0 1 1.3 3.3c0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+        <span data-t="github">Continue with GitHub</span>
+      </button>
+      <ul class="perks">
+        <li data-t="perk1">Your memory stays encrypted on your own machine</li>
+        <li data-t="perk2">Works with Claude Code, Codex, Cursor, Gemini and Antigravity</li>
+        <li data-t="perk3">Start on the free plan, upgrade when you need more</li>
+      </ul>
+      <p class="fine" data-t="fine">We only receive your name and email. Your code and memory never leave your machine.</p>
+    </section>
+
+    <section id="signedIn" hidden>
+      <div class="prof">
+        <div class="av" id="pAv" aria-hidden="true"></div>
+        <div class="prof-id">
+          <span class="mono" data-t="kicker2">You're in</span>
+          <h1 id="pName"></h1>
+          <p class="sub"><span id="email"></span><span class="dot">·</span><span id="pVia"></span></p>
+          <p class="sub2"><span data-t="since">Member since</span> <b id="pSince">–</b></p>
+        </div>
+        <div class="prof-end"><span class="pill" id="pPlanPill">–</span><button class="link" id="signOut" type="button" data-t="signout">Sign out</button></div>
+      </div>
+      <div id="cliBox" hidden><div class="notice" id="cliStatus" role="status"></div></div>
+
+      <nav class="tabs" role="tablist" aria-label="Account">
+        <button type="button" role="tab" id="tab-ov" aria-controls="pane-ov" data-tab="ov" aria-selected="true" data-t="tOv">Overview</button>
+        <button type="button" role="tab" id="tab-dl" aria-controls="pane-dl" data-tab="dl" aria-selected="false" tabindex="-1" data-t="tDl">Downloads</button>
+        <button type="button" role="tab" id="tab-pl" aria-controls="pane-pl" data-tab="pl" aria-selected="false" tabindex="-1" data-t="tPl">Plan</button>
+        <button type="button" role="tab" id="tab-pv" aria-controls="pane-pv" data-tab="pv" aria-selected="false" tabindex="-1" data-t="tPv">Privacy</button>
+      </nav>
+
+      <div class="pane" id="pane-ov" role="tabpanel" aria-labelledby="tab-ov" tabindex="0">
+        <div class="stats">
+          <div class="stat"><b id="sUsed">–</b><span data-t="sUsed">Uses this period</span></div>
+          <div class="stat"><b id="sLeft">–</b><span data-t="sLeft">Left</span></div>
+          <div class="stat"><b id="sProj">–</b><span data-t="sProj">Projects</span></div>
+          <div class="stat"><b id="sRenew">–</b><span data-t="sRenew">Uses reset</span></div>
+        </div>
+        <div class="bar"><i id="pBar"></i></div>
+        <p class="fine0" id="pNote"></p>
+        <button class="link" id="pRetry" type="button" data-t="retry" hidden>Try again</button>
+        <h3 class="h3" data-t="recent">Recent activity</h3>
+        <ul class="act" id="pAct"><li class="empty" data-t="noAct">No scans or hand-offs yet. Open a project in the app to start.</li></ul>
+        <div class="row2">
+          <a class="btn forest" href="#dl" data-go="dl" data-t="goDl">Download venQ</a>
+          <a class="btn" href="guide.html" data-t="more">Full install guide and video →</a>
+        </div>
+      </div>
+
+      <div class="pane" id="pane-dl" role="tabpanel" aria-labelledby="tab-dl" tabindex="0" hidden>
+        <div class="dls">
+          <div class="dl" data-os="mac">
+            <div class="dl-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+              <div><h3>macOS</h3><small data-t="macReq">Apple silicon (M1 or newer) · macOS 12+</small></div><span class="rec" data-t="rec" hidden>For this computer</span></div>
+            <button class="btn forest" id="downloadApp" type="button" data-t="appbtn">Download app (.dmg)</button>
+            <button class="btn" id="download" type="button" data-t="download">Command line only (.tar.gz)</button>
+            <p class="appnote" data-t="appnote">First open: drag venQ to Applications and open it.</p>
+          </div>
+          <div class="dl" data-os="win">
+            <div class="dl-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 4.4 10 3.3v7.9H2zm9-1.2L22 1.6v9.6H11zM2 12.4h8v7.9l-8-1.1zm9 0h11V22l-11-1.6z"/></svg>
+              <div><h3>Windows</h3><small data-t="winReq">Windows 10 / 11 · 64-bit</small></div><span class="rec" data-t="rec" hidden>For this computer</span></div>
+            <button class="btn forest" id="downloadWin" type="button" data-t="winbtn">Download app (.exe)</button>
+            <button class="btn" id="downloadWinCli" type="button" data-t="wincli">Command line only (.zip)</button>
+            <p class="appnote" data-t="winnote">If Windows shows “Windows protected your PC”, click More info → Run anyway (only once).</p>
+          </div>
+        </div>
+        <details class="cli">
+          <summary data-t="orcli">Install the command line by hand (macOS)</summary>
+          <ol class="steps" id="steps">
+            <li id="st-dl"><h3 data-t="s1h">Download</h3><p data-t="s1p">Use “Command line only” above.</p></li>
+            <li><h3 data-t="s2h">Install</h3><p data-t="s2p">Open Terminal and paste these lines. macOS asks for your Mac password once.</p>
+              <div class="cmd"><pre><span class="p">$ </span>cd ~/Downloads
+<span class="p">$ </span>tar -xzf ctx-macos-arm64.tar.gz
+<span class="p">$ </span>sudo mv ctx /usr/local/bin/
+<span class="p">$ </span>xattr -c /usr/local/bin/ctx
+<span class="p">$ </span>ctx --version</pre></div></li>
+            <li id="st-cli"><h3 data-t="s3h">Connect your terminal</h3><p data-t="s3p">Your browser opens; sign in with the same account.</p>
+              <div class="cmd"><pre><span class="p">$ </span>ctx login</pre></div></li>
+            <li><h3 data-t="s5h">Add your project</h3><p data-t="s5p">Go to your project folder and register it.</p>
+              <div class="cmd"><pre><span class="p">$ </span><span data-t="s5c">cd ~/my-project</span>
+<span class="p">$ </span>ctx project add
+<span class="p">$ </span>ctx scan</pre></div></li>
+            <li><h3 data-t="s7h">Switch AI, keep your context</h3><p data-t="s7p">Write the project memory where the next tool reads it.</p>
+              <div class="cmd"><pre><span class="p">$ </span>ctx switch codex
+<span class="p">$ </span>ctx switch claude</pre></div></li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="pane" id="pane-pl" role="tabpanel" aria-labelledby="tab-pl" tabindex="0" hidden>
+        <div class="plans">
+          <div class="plan" data-plan="free"><h3 data-t="pFree">Free</h3><p class="price">$0</p><p data-t="pFreeD">1 use to try everything</p><ul class="feat"><li data-t="fF1">Encrypted memory vault</li><li data-t="fF2">Security scan, 37 checks</li></ul></div>
+          <div class="plan" data-plan="starter"><span class="launch" data-t="off70">Launch offer · 70% off</span><h3 data-t="pStarter">Starter</h3><p class="price"><s>$30</s>$9<small data-t="mo">/mo</small></p><p data-t="pStarterD">20 uses a month</p><ul class="feat"><li data-t="fS1">Live MCP memory</li><li data-t="fS2">Website scans</li></ul><button class="btn" type="button" data-req="starter" data-t="choose">Choose</button></div>
+          <div class="plan" data-plan="pro"><span class="launch" data-t="off71">Launch offer · 71% off</span><h3>Pro</h3><p class="price"><s>$49</s>$14<small data-t="mo">/mo</small></p><p data-t="pProD">100 uses a month</p><ul class="feat"><li data-t="fP1">iOS, Android and web checks</li><li data-t="fP2">Priority help</li></ul><button class="btn forest" type="button" data-req="pro" data-t="choose">Choose</button></div>
+        </div>
+        <p class="fine0" id="pReq" hidden></p>
+        <div class="contact" id="pContact" hidden>
+          <h4 id="cH"></h4>
+          <p data-t="cP">We switch your plan on as soon as payment arrives. E-mail us and we will reply with the payment details.</p>
+          <a class="btn forest" id="cMail" href="#"><span data-t="cBtn">E-mail us</span></a>
+          <p class="fine0"><span data-t="cOr">or write to</span> <b id="cAddr"></b></p>
+        </div>
+        <p class="fine0" data-t="useWhat">A use is one project scanned, fixed or handed off; the same project again within an hour is free.</p>
+      </div>
+
+      <div class="pane" id="pane-pv" role="tabpanel" aria-labelledby="tab-pv" tabindex="0" hidden>
+        <label class="tog"><input type="checkbox" id="pConsent"><span></span><b data-t="consentH">Share command names to improve venQ</b></label>
+        <p class="fine0" id="pvMsg" role="status" hidden></p>
+        <p class="fine0" data-t="consentP">Only names like “scan” or “switch” and the app version. Never code, file names, paths or memory.</p>
+        <ul class="kv">
+          <li><span data-t="kvCode">Your code</span><b data-t="kvCodeV">Never leaves your computer</b></li>
+          <li><span data-t="kvMem">Project memory</span><b data-t="kvMemV">Encrypted vault on your computer</b></li>
+          <li><span data-t="kvProj">Projects we count</span><b data-t="kvProjV">One-way hash, never the path</b></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>© 2026 venQ</footer>
+
+<script>
+(() => {
+  const T = {
+    en: {
+      kicker: "Account", title: "Sign in to <em>install.</em>",
+      lead: "venQ is free to start. Sign in with Google or GitHub to download it and connect your terminal.",
+      google: "Continue with Google", github: "Continue with GitHub",
+      perk1: "Your memory stays encrypted on your own machine", perk2: "Works with Claude Code, Codex, Cursor, Gemini and Antigravity", perk3: "Start on the free plan, upgrade when you need more",
+      fine: "We only receive your name and email. Your code and memory never leave your machine.",
+      kicker2: "You're in", title2: "Install <em>venQ.</em>", as: "Signed in as", signout: "Sign out",
+      download: "Download for macOS (Apple silicon)",
+      apph: "Desktop app", appp: "Open a project: it is scanned at once. Connect Claude, Codex, Gemini, Antigravity or Cursor with one click and fix issues from one window.", appbtn: "Download app for macOS", appwin: "Windows: coming soon", orcli: "Or install the command line", appnote: "First open: drag venQ to Applications and open it. If macOS says it cannot verify the developer, go to System Settings → Privacy & Security and click “Open Anyway” (only once).",
+      s1h: "Download", s1p: "One small file for Macs with Apple silicon (M1 or newer).",
+      s2h: "Install", s2p: "Open Terminal and paste these lines. macOS asks for your Mac password once.",
+      s3h: "Connect your terminal", s3p: "Your browser opens; sign in with the same account. You can also choose whether to share command names (never content).",
+      s4h: "Create your encrypted vault", s4p: "Your memory lives only on this Mac; the key goes to the macOS keychain.", s4c: "ctx init",
+      s5h: "Add your project", s5p: "Go to your project folder and register it. venQ never reads files outside it.", s5c: "cd ~/my-project",
+      s6h: "Save what your AI should remember", s6p: "Decisions, stack, preferences. Secrets are masked automatically.",
+      s6c: 'ctx memory add "We use Next.js 16 and Supabase" --kind stack', s6d: 'ctx memory add "Always write tests first" --kind preference',
+      s7h: "Switch AI, keep your context", s7p: "Export a ready context file for Claude, Cursor, ChatGPT, Codex or Gemini.",
+      more: "Full install guide and video →", copy: "Copy", copied: "Copied",
+      since: "Member since", tOv: "Overview", tDl: "Downloads", tPl: "Plan", tPv: "Privacy",
+      sUsed: "Uses this period", sLeft: "Left", sProj: "Projects", sRenew: "Uses reset", recent: "Recent activity",
+      noAct: "No scans or hand-offs yet. Open a project in the app to start.", goDl: "Download venQ",
+      macReq: "Apple silicon (M1 or newer) · macOS 12+", rec: "For this computer", appbtn: "Download app (.dmg)", download: "Command line only (.tar.gz)",
+      winReq: "Windows 10 / 11 · 64-bit", winbtn: "Download app (.exe)", wincli: "Command line only (.zip)",
+      winnote: "If Windows shows “Windows protected your PC”, click More info → Run anyway (only once).",
+      appnote: "First open: drag venQ to Applications and open it.",
+      orcli: "Install the command line by hand (macOS)", s1p: "Use “Command line only” above.", s3p: "Your browser opens; sign in with the same account.",
+      s5p: "Go to your project folder, register it and scan.", s7p: "Write the project memory where the next tool reads it.",
+      pFree: "Free", pStarter: "Starter", mo: "/mo", pFreeD: "1 use to try everything", pStarterD: "20 uses a month", pProD: "100 uses a month",
+      choose: "Choose", current: "Current plan", requested: "Requested",
+      reqSent: p => `Request for ${p} saved.`,
+      off70: "Launch offer · 70% off", off71: "Launch offer · 71% off",
+      fF1: "Encrypted memory vault", fF2: "Security scan, 37 checks", fS1: "Live MCP memory", fS2: "Website scans", fP1: "iOS, Android and web checks", fP2: "Priority help",
+      cH: p => `Get ${p}: e-mail us`, cP: "E-mail us in whatever language you speak and we will reply with the payment details. Once your payment reaches us, Premium is switched on within 2 hours.",
+      cBtn: "E-mail us", cOr: "or write to", cSubj: p => `venQ ${p} plan`, cBody: (p, e) => `Hi, I'd like the venQ ${p} plan.\n\nAccount: ${e}\n`, reqFail: "Could not send the request. Please try again.",
+      useWhat: "A use is one project scanned, fixed or handed off; the same project again within an hour is free.",
+      consentH: "Share command names to improve venQ", consentP: "Only names like “scan” or “switch” and the app version. Never code, file names, paths or memory.",
+      kvCode: "Your code", kvCodeV: "Never leaves your computer", kvMem: "Project memory", kvMemV: "Encrypted vault on your computer", kvProj: "Projects we count", kvProjV: "One-way hash, never the path",
+      saved: "Saved", unlimited: "Unlimited", free: "Free", starter: "Starter", pro: "Pro",
+      nUnl: "Unlimited uses. Thank you!", nLeft: n => `${n} use(s) left this period.`, nOut: "You've used all uses. Choose a plan to continue.", nFree: "Free plan: 1 use to try everything.",
+      monthly: "Monthly", never: "–", loadFail: "Could not load your account details.", retry: "Try again", until: d => `Plan active until ${d}.`, saveFail: "Could not save. Please try again.", aUse: "Project used", winSoon: "Windows build is being published. Please try again soon.",
+      notConfigured: "Sign-in is not configured yet. Add the Supabase URL and anon key to config.js.",
+      cliWait: "Signing in to the venQ app…", cliOk: "The venQ app is signed in. Taking you home…",
+      cliFail: "Could not reach the venQ app. Open the app and press Sign in again.",
+      dlFail: "Download is not available yet. Please try again later.", authFail: "Sign-in failed. Please try again.",
+    },
+    tr: {
+      kicker: "Hesap", title: "Kurmak için <em>giriş yap.</em>",
+      lead: "venQ ücretsiz başlar. İndirmek ve terminalini bağlamak için Google ya da GitHub ile giriş yap.",
+      google: "Google ile devam et", github: "GitHub ile devam et",
+      perk1: "Hafızan şifreli, kendi bilgisayarında kalır", perk2: "Claude Code, Codex, Cursor, Gemini ve Antigravity ile çalışır", perk3: "Ücretsiz paketle başla, ihtiyacın olunca yükselt",
+      fine: "Yalnızca adını ve e-postanı alırız. Kodun ve hafızan makinenden çıkmaz.",
+      kicker2: "Giriş yapıldı", title2: "<em>venQ'i</em> kur.", as: "Giriş yapan:", signout: "Çıkış yap",
+      download: "macOS için indir (Apple silicon)",
+      apph: "Masaüstü uygulaması", appp: "Projeyi aç, anında taransın. Claude, Codex, Gemini, Antigravity ya da Cursor'ı tek tıkla bağla, açıkları tek pencereden kapat.", appbtn: "Uygulamayı indir (macOS)", appwin: "Windows: yakında", orcli: "Ya da komut satırını kur", appnote: "İlk açılış: venQ'i Uygulamalar klasörüne sürükle ve aç. macOS geliştiriciyi doğrulayamadığını söylerse Sistem Ayarları → Gizlilik ve Güvenlik'e gidip “Yine de Aç”a tıkla (yalnızca bir kez).",
+      s1h: "İndir", s1p: "Apple silicon (M1 ve sonrası) Mac'ler için tek küçük dosya.",
+      s2h: "Kur", s2p: "Terminal'i aç ve bu satırları yapıştır. macOS bir kez Mac şifreni sorar.",
+      s3h: "Terminalini bağla", s3p: "Tarayıcın açılır; aynı hesapla giriş yap. Komut adlarını paylaşıp paylaşmayacağını da seçersin (içerik asla gitmez).",
+      s4h: "Şifreli kasanı oluştur", s4p: "Hafızan yalnızca bu Mac'te durur; anahtar macOS anahtar zincirine gider.", s4c: "ctx init --lang tr",
+      s5h: "Projeni ekle", s5p: "Proje klasörüne geç ve kaydet. venQ bu klasörün dışındaki dosyaları asla okumaz.", s5c: "cd ~/projem",
+      s6h: "Yapay zekânın hatırlamasını istediklerini kaydet", s6p: "Kararlar, teknolojiler, tercihler. Şifre ve anahtarlar otomatik maskelenir.",
+      s6c: 'ctx memory add "Next.js 16 ve Supabase kullanıyoruz" --kind stack', s6d: 'ctx memory add "Önce testi yaz" --kind preference',
+      s7h: "Yapay zekâyı değiştir, bağlamın kalsın", s7p: "Claude, Cursor, ChatGPT, Codex ya da Gemini için hazır bağlam dosyası çıkar.",
+      more: "Tüm kurulum rehberi ve video →", copy: "Kopyala", copied: "Kopyalandı",
+      since: "Üyelik başlangıcı", tOv: "Genel bakış", tDl: "İndirmeler", tPl: "Paket", tPv: "Gizlilik",
+      sUsed: "Bu dönem kullanım", sLeft: "Kalan", sProj: "Proje", sRenew: "Kullanım yenilenir", recent: "Son hareketler",
+      noAct: "Henüz tarama ya da taşıma yok. Başlamak için uygulamada bir proje aç.", goDl: "venQ'i indir",
+      macReq: "Apple silicon (M1 ve sonrası) · macOS 12+", rec: "Bu bilgisayar için", appbtn: "Uygulamayı indir (.dmg)", download: "Yalnız komut satırı (.tar.gz)",
+      winReq: "Windows 10 / 11 · 64 bit", winbtn: "Uygulamayı indir (.exe)", wincli: "Yalnız komut satırı (.zip)",
+      winnote: "Windows “Bilgisayarınız korundu” derse Ek bilgi → Yine de çalıştır'a tıkla (yalnızca bir kez).",
+      appnote: "İlk açılış: venQ'i Uygulamalar klasörüne sürükle ve aç.",
+      orcli: "Komut satırını elle kur (macOS)", s1p: "Yukarıdaki “Yalnız komut satırı” ile indir.", s3p: "Tarayıcın açılır; aynı hesapla giriş yap.",
+      s5p: "Proje klasörüne geç, kaydet ve tara.", s7p: "Proje hafızasını bir sonraki aracın okuduğu yere yaz.",
+      pFree: "Ücretsiz", pStarter: "Başlangıç", mo: "/ay", pFreeD: "Her şeyi denemek için 1 kullanım", pStarterD: "Ayda 20 kullanım", pProD: "Ayda 100 kullanım",
+      choose: "Seç", current: "Mevcut paket", requested: "İstendi",
+      reqSent: p => `${p} isteğin kaydedildi.`,
+      off70: "Lansmana özel · %70 indirim", off71: "Lansmana özel · %71 indirim",
+      fF1: "Şifreli hafıza kasası", fF2: "37 kontrollü güvenlik taraması", fS1: "Canlı MCP hafızası", fS2: "Web sitesi taraması", fP1: "iOS, Android ve web kontrolleri", fP2: "Öncelikli destek",
+      cH: p => `${p} paketi için bize e-posta at`, cP: "Hangi dili konuşuyorsan o dilde bize e-posta at, ödeme bilgileriyle dönelim. Ödeme bize ulaşınca Premium 2 saat içinde açılır.",
+      cBtn: "E-posta gönder", cOr: "ya da şu adrese yaz:", cSubj: p => `venQ ${p} paketi`, cBody: (p, e) => `Merhaba, venQ ${p} paketini almak istiyorum.\n\nHesabım: ${e}\n`, reqFail: "İstek gönderilemedi. Lütfen tekrar dene.",
+      useWhat: "Bir kullanım: bir projenin taranması, düzeltilmesi ya da taşınması. Aynı proje bir saat içinde tekrar ücretsizdir.",
+      consentH: "venQ'i geliştirmek için komut adlarını paylaş", consentP: "Yalnızca “scan”, “switch” gibi adlar ve sürüm. Kod, dosya adı, yol ya da hafıza asla gitmez.",
+      kvCode: "Kodun", kvCodeV: "Bilgisayarından çıkmaz", kvMem: "Proje hafızası", kvMemV: "Bilgisayarındaki şifreli kasa", kvProj: "Saydığımız projeler", kvProjV: "Tek yönlü özet, asla yol değil",
+      saved: "Kaydedildi", unlimited: "Sınırsız", free: "Ücretsiz", starter: "Başlangıç", pro: "Pro",
+      nUnl: "Sınırsız kullanım. Teşekkürler!", nLeft: n => `Bu dönem ${n} kullanımın kaldı.`, nOut: "Kullanım hakkın bitti. Devam etmek için bir paket seç.", nFree: "Ücretsiz paket: her şeyi denemek için 1 kullanım.",
+      monthly: "Aylık", never: "–", loadFail: "Hesap bilgilerin yüklenemedi.", retry: "Tekrar dene", until: d => `Paket ${d} tarihine kadar geçerli.`, saveFail: "Kaydedilemedi. Lütfen tekrar dene.", aUse: "Proje kullanıldı", winSoon: "Windows sürümü yayına alınıyor. Lütfen biraz sonra tekrar dene.",
+      notConfigured: "Giriş henüz yapılandırılmadı. config.js dosyasına Supabase URL ve anon anahtarını ekleyin.",
+      cliWait: "venQ uygulamasına giriş yapılıyor…", cliOk: "venQ uygulamasına giriş yapıldı. Ana sayfaya dönülüyor…",
+      cliFail: "venQ uygulamasına ulaşılamadı. Uygulamayı açıp Giriş yap'a tekrar bas.",
+      dlFail: "İndirme henüz hazır değil. Lütfen daha sonra tekrar dene.", authFail: "Giriş başarısız oldu. Lütfen tekrar dene.",
+    },
+  };
+  let lang = "en";
+  const forced = new URLSearchParams(location.search).get("lang");
+  try { lang = (forced === "tr" || forced === "en") ? forced : sessionStorage.getItem("venq-lang") || "en"; } catch (_) {}
+  const t = (k, ...a) => { const v = (T[lang] || T.en)[k] ?? T.en[k]; return typeof v === "function" ? v(...a) : v; };
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-t]").forEach(el => { const v = t(el.dataset.t); if (typeof v === "string") el.textContent = v; });
+    if (window.lkProfileRender) window.lkProfileRender();
+    document.querySelectorAll("[data-t-html]").forEach(el => el.innerHTML = t(el.dataset.tHtml));
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    document.querySelectorAll(".copy").forEach(b => b.textContent = t("copy"));
+  }
+  // Copy buttons: copy the commands without the "$ " prompts.
+  document.querySelectorAll(".cmd").forEach(box => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "copy"; b.dataset.track = "copy-command";
+    b.addEventListener("click", async () => {
+      const text = box.querySelector("pre").innerText.split("\n").map(l => l.replace(/^\$ /, "")).join("\n").trim();
+      try { await navigator.clipboard.writeText(text); b.textContent = t("copied"); setTimeout(() => b.textContent = t("copy"), 1600); } catch (_) {}
+    });
+    box.appendChild(b);
+  });
+  // Remember finished steps on this computer.
+  const done = id => { try { localStorage.setItem("lk-done-" + id, "1"); } catch (_) {} mark(); };
+  function mark() {
+    ["dl", "cli"].forEach(id => { let v = null; try { v = localStorage.getItem("lk-done-" + id); } catch (_) {}
+      const li = document.getElementById("st-" + id); if (li) li.classList.toggle("done", v === "1"); });
+  }
+  mark();
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+    lang = b.dataset.lang; try { sessionStorage.setItem("venq-lang", lang); } catch (_) {}
+    applyLang(); if (lastMsg) show(lastMsg[0], lastMsg[1]);
+  }));
+  applyLang();
+
+  const msg = document.getElementById("msg");
+  let lastMsg = null;
+  function show(key, kind) { lastMsg = [key, kind]; msg.textContent = t(key); msg.className = "notice " + (kind || ""); msg.hidden = false; }
+
+  // Terminal hand-off parameters from `ctx login`; validated before any use.
+  const qs = new URLSearchParams(location.search);
+  const cliPort = Number(qs.get("cli_port"));
+  const cliState = qs.get("state") || "";
+  const fromCli = Number.isInteger(cliPort) && cliPort >= 1024 && cliPort <= 65535 && /^[0-9a-f]{32}$/.test(cliState);
+
+  // Web sign-in: come back to the home page (and start the download asked for),
+  // or to a given tab of this page (?tab=pl from the pricing buttons).
+  const getOs = ["mac", "win"].includes(qs.get("get")) ? qs.get("get") : "";
+  const wantTab = ["ov", "dl", "pl", "pv"].includes(qs.get("tab")) ? qs.get("tab") : "";
+  const webBack = () => wantTab ? `?tab=${wantTab}` : "?next=home" + (getOs ? `&get=${getOs}` : "");
+  const goHome = session => {
+    if (!session || fromCli || wantTab || !(getOs || qs.get("next") === "home" || qs.has("code"))) return false;
+    location.replace("index.html" + (getOs ? `?get=${getOs}` : ""));
+    return true;
+  };
+
+  const cfg = window.VENQ_CONFIG || {};
+  const buttons = [...document.querySelectorAll("[data-provider]")];
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase) {
+    buttons.forEach(b => b.disabled = true);
+    show("notConfigured", "err");
+    return;
+  }
+  // The terminal gets its own session (separate storage, never refreshed here),
+  // so the browser and the CLI never rotate the same refresh token.
+  // The web sign-in is shared by every tab and survives a browser restart.
+  // Drop default-key sessions from older versions, and carry over a tab-only one.
+  try {
+    Object.keys(localStorage).filter(k => k.startsWith("sb-")).forEach(k => localStorage.removeItem(k));
+    Object.keys(sessionStorage).filter(k => k.startsWith("lk-web-auth")).forEach(k => {
+      if (!localStorage.getItem(k)) localStorage.setItem(k, sessionStorage.getItem(k));
+      sessionStorage.removeItem(k);
+    });
+  } catch (_) {}
+  const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+    auth: fromCli
+      ? { flowType: "pkce", detectSessionInUrl: true, persistSession: true, autoRefreshToken: false,
+          storageKey: "lk-cli-auth", storage: window.sessionStorage }
+      : { flowType: "pkce", detectSessionInUrl: true, persistSession: true, storageKey: "lk-web-auth", storage: window.localStorage },
+  });
+
+  buttons.forEach(b => b.addEventListener("click", async () => {
+    window.lkTrack("signin_start", { provider: b.dataset.provider, cli: fromCli });
+    buttons.forEach(x => x.disabled = true);
+    const back = location.origin + location.pathname + (fromCli ? `?cli_port=${cliPort}&state=${cliState}` : webBack());
+    const { error } = await sb.auth.signInWithOAuth({ provider: b.dataset.provider, options: { redirectTo: back } });
+    if (error) { show("authFail", "err"); buttons.forEach(x => x.disabled = false); }
+  }));
+
+  document.getElementById("signOut").addEventListener("click", async () => { await sb.auth.signOut({ scope: "local" }); location.replace(location.pathname); });
+  // Sign-out requested from the account menu on another page.
+  if (new URLSearchParams(location.search).get("signout") === "1") {
+    sb.auth.signOut({ scope: "local" }).finally(() => location.replace(location.pathname));
+    return;
+  }
+
+  async function download(btn, file, step, missing) {
+    btn.disabled = true;
+    const { data, error } = await sb.storage.from(cfg.releaseBucket).createSignedUrl(file, 60, { download: true });
+    btn.disabled = false;
+    if (error || !data) return show(missing || "dlFail", "err");
+    sb.auth.getSession().then(({ data: s2 }) => window.lkTrack("download", { file }, s2.session && s2.session.access_token)).catch(() => {});
+    if (step) done(step);
+    location.href = data.signedUrl;
+  }
+  document.getElementById("download").addEventListener("click", e => download(e.currentTarget, cfg.releaseFile, "dl"));
+  document.getElementById("downloadApp").addEventListener("click", e => download(e.currentTarget, cfg.appFile || "Venq-macos-arm64.dmg"));
+  document.getElementById("downloadWin").addEventListener("click", e => download(e.currentTarget, cfg.appFileWin || "Venq-windows-x64-setup.exe", null, "winSoon"));
+  document.getElementById("downloadWinCli").addEventListener("click", e => download(e.currentTarget, cfg.releaseFileWin || "ctx-windows-x64.zip", null, "winSoon"));
+
+  // Recommend the download for this computer.
+  const ua = navigator.userAgent || "";
+  const myOs = /Windows/i.test(ua) ? "win" : /Mac/i.test(ua) ? "mac" : "";
+  document.querySelectorAll(".dl").forEach(d => { const me = d.dataset.os === myOs; d.classList.toggle("me", me); d.querySelector(".rec").hidden = !me; });
+  if (myOs === "win") { const g = document.querySelector(".dls"); g.prepend(g.querySelector('[data-os="win"]')); }
+
+  // Tabs (deep-linkable: account.html#dl).
+  const tabs = [...document.querySelectorAll(".tabs button")];
+  function tab(id) {
+    if (!document.getElementById("pane-" + id)) id = "ov";
+    tabs.forEach(b => { const on = b.dataset.tab === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
+    document.querySelectorAll(".pane").forEach(p => p.hidden = p.id !== "pane-" + id);
+  }
+  const pick = b => { tab(b.dataset.tab); history.replaceState(null, "", "#" + b.dataset.tab); };
+  tabs.forEach((b, i) => {
+    b.addEventListener("click", () => pick(b));
+    b.addEventListener("keydown", e => {
+      const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (n === undefined) return;
+      e.preventDefault(); const nb = tabs[(n + tabs.length) % tabs.length]; pick(nb); nb.focus();
+    });
+  });
+  document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); tab(a.dataset.go); history.replaceState(null, "", "#" + a.dataset.go); }));
+  tab(wantTab || location.hash.slice(1));
+  if (wantTab && !qs.has("code")) history.replaceState(null, "", location.pathname + "#" + wantTab);
+
+  // Profile data: everything comes from the user's own rows (RLS), nothing else.
+  let P = { user: null, profile: null, quota: null, usage: [] };
+  const fmtDate = d => d ? new Date(d).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-US", { day: "numeric", month: "long", year: "numeric" }) : t("never");
+  const fmtTime = d => new Date(d).toLocaleString(lang === "tr" ? "tr-TR" : "en-US", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  function renderProfile() {
+    const u = P.user; if (!u) return;
+    const m = u.user_metadata || {}, pr = P.profile || {}, q = P.quota || {};
+    const name = (pr.full_name || m.full_name || m.name || (u.email || "").split("@")[0] || "").trim();
+    document.getElementById("pName").textContent = name;
+    const via = pr.provider || (u.app_metadata && u.app_metadata.provider) || "";
+    document.getElementById("pVia").textContent = via ? via[0].toUpperCase() + via.slice(1) : "";
+    document.getElementById("pSince").textContent = fmtDate(pr.created_at || u.created_at);
+    const av = document.getElementById("pAv"), pic = pr.avatar_url || m.avatar_url || m.picture || "";
+    av.textContent = "";
+    if (/^https:\/\//.test(pic)) { const img = document.createElement("img"); img.alt = ""; img.referrerPolicy = "no-referrer"; img.src = pic; img.onerror = () => { img.remove(); av.textContent = (name[0] || "?").toUpperCase(); }; av.appendChild(img); }
+    else av.textContent = (name[0] || "?").toUpperCase();
+    const plan = q.plan || "free";
+    document.getElementById("pPlanPill").textContent = t(plan) || plan;
+    const lim = q.limit, used = q.used ?? 0;
+    document.getElementById("sUsed").textContent = P.quota ? String(used) : "–";
+    document.getElementById("sLeft").textContent = !P.quota ? "–" : q.unlimited ? "∞" : String(q.remaining ?? 0);
+    document.getElementById("sProj").textContent = String(new Set(P.usage.map(x => x.project)).size);
+    const now = new Date(), reset = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    document.getElementById("sRenew").textContent = !P.quota || plan === "free" || q.unlimited ? "–" : fmtDate(reset);
+    const bar = document.getElementById("pBar");
+    bar.style.width = q.unlimited ? "100%" : lim ? Math.min(100, Math.round(used / lim * 100)) + "%" : "0%";
+    bar.parentElement.classList.toggle("out", !!P.quota && !q.unlimited && !q.remaining);
+    document.getElementById("pNote").textContent = P.err ? t("loadFail") : !P.quota ? "" : (q.unlimited ? t("nUnl") : !q.remaining ? t("nOut") : plan === "free" ? t("nFree") : t("nLeft", q.remaining))
+      + (q.plan_until && !q.unlimited && plan !== "free" ? " " + t("until", fmtDate(q.plan_until)) : "");
+    document.getElementById("pRetry").hidden = !P.err;
+    const act = document.getElementById("pAct");
+    if (P.usage.length) {
+      act.replaceChildren(...P.usage.slice(0, 8).map(x => { const li = document.createElement("li"); const a = document.createElement("b"); a.textContent = t("aUse"); const s = document.createElement("span"); s.textContent = fmtTime(x.created_at) + " · #" + x.project.slice(0, 8); li.append(a, s); return li; }));
+    }
+    document.querySelectorAll(".plan").forEach(el => {
+      const cur = el.dataset.plan === plan; el.classList.toggle("cur", cur);
+      const b = el.querySelector("[data-req]");
+      if (b) { const reqd = q.requested === b.dataset.req; b.disabled = cur || reqd || q.unlimited; b.textContent = cur ? t("current") : reqd ? t("requested") : t("choose"); }
+    });
+    if (q.unlimited) document.querySelectorAll(".plan").forEach(el => el.classList.remove("cur"));
+    // A paid plan was asked for and is not on yet: show how to reach us.
+    const box = document.getElementById("pContact"), want = q.requested;
+    box.hidden = !want || q.unlimited || want === plan;
+    if (!box.hidden) {
+      const addr = cfg.contactEmail || "burakgokkce@gmail.com", pn = t(want);
+      document.getElementById("cH").textContent = t("cH", pn);
+      document.getElementById("cAddr").textContent = addr;
+      document.getElementById("cMail").href = "mailto:" + addr + "?subject=" + encodeURIComponent(t("cSubj", pn)) + "&body=" + encodeURIComponent(t("cBody", pn, u.email || ""));
+    }
+    const c = document.getElementById("pConsent");
+    c.checked = !!pr.usage_consent; c.disabled = !P.profile || P.saving;
+  }
+  window.lkProfileRender = renderProfile;
+  async function loadProfile(session) {
+    P.user = session.user; P.err = false; renderProfile();
+    const uid = session.user.id;
+    const [q, pr, us] = await Promise.all([
+      sb.rpc("lk_quota"),
+      sb.from("lk_profiles").select("full_name,avatar_url,provider,usage_consent,created_at").eq("id", uid).maybeSingle(),
+      sb.from("lk_usage").select("project,created_at").eq("user_id", uid).order("created_at", { ascending: false }).limit(200),
+    ]);
+    if (!q.error) {
+      P.quota = q.data;
+      // Let the account button on every page show the plan badge.
+      try { localStorage.setItem("lk-plan", JSON.stringify({ id: uid, plan: q.data && q.data.plan, unl: !!(q.data && q.data.unlimited) })); window.lkAccountChip && window.lkAccountChip.refresh(); } catch (_) {}
+    }
+    if (!pr.error) P.profile = pr.data || {};
+    if (!us.error) P.usage = us.data || [];
+    P.err = !!(q.error || pr.error || us.error);
+    renderProfile();
+  }
+  document.querySelectorAll("[data-req]").forEach(b => b.addEventListener("click", async () => {
+    b.disabled = true;
+    const { data, error } = await sb.rpc("lk_request_plan", { p_plan: b.dataset.req });
+    const note = document.getElementById("pReq"); note.hidden = false;
+    if (error) { note.textContent = t("reqFail"); b.disabled = false; return; }
+    P.quota = data; renderProfile(); note.textContent = t("reqSent", t(b.dataset.req));
+    window.lkTrack("plan_request", { plan: b.dataset.req });
+  }));
+  document.getElementById("pRetry").addEventListener("click", async () => { const { data } = await sb.auth.getSession(); if (data.session) loadProfile(data.session); });
+  document.getElementById("pConsent").addEventListener("change", async e => {
+    if (!P.profile || P.saving) return;
+    const want = e.target.checked;
+    P.saving = true; renderProfile(); e.target.checked = want;
+    const { error } = await sb.rpc("lk_set_usage_consent", { p_consent: want });
+    P.saving = false;
+    if (!error) P.profile.usage_consent = want;
+    renderProfile();
+    const m = document.getElementById("pvMsg"); m.hidden = false; m.textContent = error ? t("saveFail") : t("saved");
+  });
+
+  let connected = false;
+  async function connectCli(session) {
+    if (!fromCli || connected) return;
+    connected = true;
+    const box = document.getElementById("cliBox"), st = document.getElementById("cliStatus");
+    box.hidden = false; st.className = "notice"; st.textContent = t("cliWait");
+    try {
+      const r = await fetch(`http://127.0.0.1:${cliPort}/callback`, {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ state: cliState, access_token: session.access_token, refresh_token: session.refresh_token }),
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      st.className = "notice ok"; st.textContent = t("cliOk");
+      done("cli");
+      dropCliCopy();
+      window.lkTrack("cli_connected", {}, session.access_token);
+      setTimeout(() => location.replace("index.html?app=connected"), 900);
+    } catch (_) {
+      // Browsers may block a page from calling this computer in the background.
+      // A normal form post (a page visit) still reaches the app, which then
+      // sends the browser back to the home page.
+      window.lkTrack("cli_connect_fallback", {}, session.access_token);
+      const f = document.createElement("form");
+      f.method = "POST"; f.action = `http://127.0.0.1:${cliPort}/callback`; f.hidden = true;
+      for (const [k, v] of Object.entries({ state: cliState, access_token: session.access_token, refresh_token: session.refresh_token })) {
+        const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i);
+      }
+      document.body.appendChild(f);
+      dropCliCopy();
+      f.submit();
+      setTimeout(() => { st.className = "notice err"; st.textContent = t("cliFail"); }, 6000);
+    }
+    history.replaceState(null, "", location.pathname);
+  }
+  // Hand the session over: drop the browser's copy (no server sign-out).
+  function dropCliCopy() {
+    try { Object.keys(sessionStorage).filter(k => k.startsWith("lk-cli-auth")).forEach(k => sessionStorage.removeItem(k)); } catch (_) {}
+  }
+
+  function render(session) {
+    document.getElementById("signedOut").hidden = !!session;
+    document.getElementById("signedIn").hidden = !session;
+    document.getElementById("card").classList.toggle("wide", !!session);
+    if (window.lkAccountChip) window.lkAccountChip.refresh();
+    if (session) {
+      document.getElementById("email").textContent = session.user.email || "";
+      document.title = (lang === "tr" ? "Hesabım" : "My account") + " — venQ";
+      if (!P.user || P.user.id !== session.user.id) loadProfile(session);
+      connectCli(session);
+    }
+  }
+  // `ctx login --provider google|github` (the desktop app's two sign-in buttons) goes
+  // straight to that provider instead of showing the choice again.
+  const want = qs.get("provider");
+  sb.auth.getSession().then(({ data }) => {
+    if (goHome(data.session)) return;
+    render(data.session);
+    if (fromCli && !data.session && (want === "google" || want === "github") && !qs.has("code") && !qs.has("error")) {
+      const b = buttons.find(x => x.dataset.provider === want);
+      if (b) b.click();
+    }
+  });
+  sb.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_IN" && session && new URLSearchParams(location.search).has("code")) {
+      window.lkTrack("signin", { provider: session.user.app_metadata && session.user.app_metadata.provider }, session.access_token);
+    }
+    if (event === "SIGNED_IN" && goHome(session)) return;
+    render(session);
+  });
+})();
+</script>
+</body>
+</html>

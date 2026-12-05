@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install guide — venQ</title>
+<meta name="description" content="Install venQ, connect your terminal and hand your project context to Claude Code or Cursor.">
+<meta name="theme-color" content="#EDEFEA">
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EDEFEA;--card:#F6F7F3;--ink:#0B0B0E;--ink2:#131419;--ink3:#1B1D23;--fg:#E9EDE5;--muted:#5A6058;--muted-d:#8C9389;--line:rgba(11,11,14,.11);--line-d:rgba(233,237,229,.11);--forest:#1E6B47;--signal:#8FE3A8;--amber:#E9B872;--rose:#EE8A84;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Inter Tight",Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--forest);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:18px;text-decoration:none}
+.brand svg{width:28px;height:28px}
+.top-end{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;padding:2px;font-family:var(--mono);font-size:11px}
+.lang button{background:none;border:0;color:inherit;opacity:.55;padding:5px 9px;border-radius:8px;cursor:pointer;font:inherit}
+.lang button[aria-pressed="true"]{opacity:1;background:rgba(11,11,14,.07)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:11px;padding:9px 16px;font:600 13.5px var(--sans);background:var(--ink);color:var(--fg);text-decoration:none}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--forest)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,7vw,84px);line-height:.98;letter-spacing:-.02em;margin:40px 0 16px}
+h1 em,h2 em{font-style:italic;color:var(--forest)}
+.lead{font-size:19px;color:var(--muted);max-width:620px}
+h2{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.05;margin:6px 0 12px}
+p{color:var(--muted)}
+p b,li b{color:var(--ink);font-weight:600}
+code{font-family:var(--mono);font-size:.88em;background:rgba(11,11,14,.06);padding:1px 6px;border-radius:6px;color:var(--ink)}
+
+/* player */
+.player{margin:48px 0 10px;background:var(--ink);border-radius:20px;padding:10px;box-shadow:0 40px 80px -40px rgba(11,11,14,.55)}
+.bar{display:flex;align-items:center;gap:12px;padding:6px 10px 12px;color:var(--muted-d);font-family:var(--mono);font-size:11.5px}
+.lights{display:flex;gap:6px}.lights i{width:10px;height:10px;border-radius:50%;background:#2A2C33}
+.bar .ctl{margin-left:auto;display:flex;gap:6px}
+.bar button{background:var(--ink3);border:1px solid var(--line-d);color:var(--fg);border-radius:8px;padding:4px 11px;font:inherit;cursor:pointer}
+.screen{background:#08080A;border:1px solid var(--line-d);border-radius:12px;padding:18px 20px;height:440px;overflow-y:auto;font-family:var(--mono);font-size:13px;line-height:1.7;color:#B8BFB4;white-space:pre-wrap;word-break:break-word}
+.screen .p{color:var(--signal)}
+.screen .cmd{color:var(--fg)}
+.screen .err{color:var(--rose)}
+.screen .warn{color:var(--amber)}
+.screen .h{color:var(--fg);font-weight:500}
+.caret{display:inline-block;width:7px;height:14px;background:var(--signal);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.progress{height:3px;background:var(--ink3);border-radius:3px;margin:10px 4px 2px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--signal);transition:width .3s}
+.cap{font-size:13px;color:var(--muted);margin-bottom:70px}
+
+/* steps */
+.steps{list-style:none;counter-reset:s;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:90px 1fr;gap:24px;padding:46px 0;border-bottom:1px solid var(--line)}
+.step>.mono{padding-top:14px}
+.term{font-family:var(--mono);font-size:13px;line-height:1.85;background:var(--ink2);color:#B8BFB4;border-radius:14px;padding:16px 18px;margin-top:16px;overflow-x:auto;white-space:pre}
+.term .p{color:var(--signal);user-select:none}
+.term .c{color:#5F665D}
+.shot{margin-top:18px;border-radius:16px;border:1px solid var(--line);overflow:hidden;box-shadow:0 24px 50px -30px rgba(11,11,14,.45);max-width:640px}
+.shot img{display:block;width:100%;height:auto}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:13px}
+td:first-child{font-family:var(--mono);font-size:13px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.faq dt{font-family:var(--mono);font-size:13px;color:var(--rose);margin-top:18px}
+.faq dd{margin-top:4px;color:var(--muted)}
+footer{padding:60px 0;text-align:center;font-size:13px;color:var(--muted)}
+@media (max-width:700px){.step{grid-template-columns:1fr;gap:6px;padding:34px 0}.step>.mono{padding-top:0}.screen{height:380px;font-size:12px}td:first-child{white-space:normal}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.brand .bm{width:30px;height:30px;flex:none;box-sizing:border-box;padding:6px;border-radius:8px;background:linear-gradient(160deg,#23855a,#0c3624);color:#F2F3EF;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.wm{font-family:"Inter Tight",Inter,-apple-system,Helvetica,Arial,sans-serif;font-weight:600;font-size:21px;line-height:1;letter-spacing:-.03em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="venQ home">
+      <svg class="bm" viewBox="5 5.5 54 54" fill="none" aria-hidden="true"><path fill="currentColor" d="M7 9.5C21.5 11.5 31 27 33.2 55 19.5 51 8.6 36 7 9.5Z"/><path fill="currentColor" fill-opacity=".42" d="M57 9.5C42.5 11.5 33 27 30.8 55 44.5 51 55.4 36 57 9.5Z"/></svg><span class="wm">venQ</span>
+  </a>
+    <div class="top-end">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+      </div>
+      <a class="btn" href="account.html" data-account-slot data-t="signin">Sign in to install</a>
+    </div>
+  </header>
+
+  <main>
+    <span class="mono" data-t="kicker">Install guide</span>
+    <h1 data-t-html="title">From zero to your <em>first handoff.</em></h1>
+    <p class="lead" data-t="lead">About five minutes. You sign in once, install the ctx command, save what matters about your project, and hand it to Claude Code or Cursor.</p>
+
+    <div class="player" aria-label="Terminal recording">
+      <div class="bar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>~/Nuve — zsh</span>
+        <span class="ctl">
+          <button type="button" id="pPlay" data-t="pause">Pause</button>
+          <button type="button" id="pRestart" data-t="restart">Restart</button>
+          <button type="button" id="pSpeed">1×</button>
+        </span>
+      </div>
+      <div class="screen" id="screen" tabindex="0" aria-live="off"></div>
+      <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    </div>
+    <p class="cap" data-t="cap">Real output, recorded on a live Next.js + Supabase project (Petek). The sign-in step is shown separately below. The API key in the recording is a fake example.</p>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="mono">01</span>
+        <div>
+          <h2 data-t-html="s1h">Sign in with <em>Google or GitHub.</em></h2>
+          <p data-t="s1p">Open the account page and pick a provider. venQ only receives your name and email; installing is not possible without an account.</p>
+          <div class="shot"><img id="shot" src="img/account-en.png" width="1100" height="760" alt="venQ sign-in page with Google and GitHub buttons" loading="lazy"></div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="mono">02</span>
+        <div>
+          <h2 data-t-html="s2h">Download and <em>install.</em></h2>
+          <p data-t="s2p">After signing in, open Downloads on your account page and pick macOS or Windows. The desktop app includes ctx; the command-line download is for terminal-only use.</p>
+<div class="term"><span class="p">$ </span>tar -xzf ctx-macos-arm64.tar.gz
+<span class="p">$ </span>sudo mv ctx /usr/local/bin/
+<span class="p">$ </span>ctx --version</div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="mono">03</span>
+        <div>
+          <h2 data-t-html="s3h">Connect your <em>terminal.</em></h2>
+          <p data-t-html="s3p">Run <code>ctx login</code>. Your browser opens the account page; once you are signed in it shows <b>Terminal connected</b> and the session is stored in your macOS keychain. Every other command refuses to run until this is done.</p>
+<div class="term"><span class="p">$ </span>ctx login
+Opening your browser to sign in with Google or GitHub…
+Signed in as you@example.com via github.</div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="mono">04</span>
+        <div>
+          <h2 data-t-html="s4h">Create the vault and <em>add your project.</em></h2>
+          <p data-t-html="s4p">Run these inside your project folder. The vault is encrypted and lives in <code>~/.venq</code>; nothing is written into your project.</p>
+<div class="term"><span class="p">$ </span>cd ~/my-project
+<span class="p">$ </span>ctx init --lang en
+<span class="p">$ </span>ctx project add .</div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="mono">05</span>
+        <div>
+          <h2 data-t-html="s5h">Save what <em>matters.</em></h2>
+          <p data-t="s5p">Each record has a kind. Secrets are masked automatically, duplicates are refused, and files outside the project are rejected.</p>
+          <table>
+            <thead><tr><th data-t="k">Kind</th><th data-t="use">Use it for</th></tr></thead>
+            <tbody>
+              <tr><td>decision</td><td data-t="k1">Choices the next AI must respect. Add --pin for the important ones.</td></tr>
+              <tr><td>stack</td><td data-t="k2">Frameworks, versions, ports, services.</td></tr>
+              <tr><td>question</td><td data-t="k3">Open questions nobody has answered yet.</td></tr>
+              <tr><td>next-step</td><td data-t="k4">What should happen next.</td></tr>
+              <tr><td>source</td><td data-t="k5">A file inside the project, with --path.</td></tr>
+              <tr><td>preference</td><td data-t="k6">How you like to work; add --personal to use it in every project.</td></tr>
+            </tbody>
+          </table>
+<div class="term"><span class="p">$ </span>ctx memory add "Payments only through Stripe Checkout" --kind decision --pin
+<span class="p">$ </span>ctx task add "Verify webhook signatures"
+<span class="p">$ </span>ctx memory search stripe</div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="mono">06</span>
+        <div>
+          <h2 data-t-html="s6h">Hand it to <em>the next AI.</em></h2>
+          <p data-t="s6p">Print a preview first. When it looks right, write it where the tool reads it. Private records never leave the vault.</p>
+<div class="term"><span class="c"># preview</span>
+<span class="p">$ </span>ctx handoff --to claude
+<span class="c"># Claude Code</span>
+<span class="p">$ </span>ctx handoff --to claude --out CONTEXT.md
+<span class="c"># Cursor rules</span>
+<span class="p">$ </span>ctx handoff --to cursor --out .cursor/rules/venq.mdc</div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="mono">?</span>
+        <div>
+          <h2 data-t-html="fh">If something <em>goes wrong.</em></h2>
+          <dl class="faq">
+            <dt>error: sign in first: run `ctx login`</dt><dd data-t="f1">You are not connected yet. Run ctx login and finish signing in within five minutes.</dd>
+            <dt>error: refused: … is outside the project root</dt><dd data-t="f2">The file is outside the registered project (or a symlink points outside). This is a safety rule.</dd>
+            <dt>error: current directory is not inside a registered project</dt><dd data-t="f3">cd into the project, or pass --project name. See ctx project list.</dd>
+            <dt>error: vault key not found in OS keychain</dt><dd data-t="f4">The keychain entry was removed. Your vault cannot be opened without it; run ctx doctor for details.</dd>
+          </dl>
+        </div>
+      </li>
+    </ol>
+  </main>
+  <footer>© 2026 venQ · <a href="index.html" data-t="home">Home</a></footer>
+</div>
+
+<script>
+(() => {
+  const T = {
+    en: {}, tr: {
+      signin:"Kurmak için giriş yap", kicker:"Kurulum rehberi", title:"Sıfırdan <em>ilk aktarıma.</em>",
+      lead:"Yaklaşık beş dakika. Bir kez giriş yaparsın, ctx komutunu kurarsın, projen hakkında önemli olanları kaydedersin ve Claude Code ya da Cursor'a aktarırsın.",
+      pause:"Durdur", play:"Oynat", restart:"Baştan",
+      cap:"Gerçek çıktı; canlı bir Next.js + Supabase projesinde (Petek) kaydedildi. Giriş adımı aşağıda ayrıca gösteriliyor. Kayıttaki API anahtarı sahte bir örnektir.",
+      s1h:"<em>Google ya da GitHub</em> ile giriş yap.", s1p:"Hesap sayfasını aç ve bir sağlayıcı seç. venQ yalnızca adını ve e-postanı alır; hesap olmadan kurulum yapılamaz.",
+      s2h:"İndir ve <em>kur.</em>", s2p:"Giriş yaptıktan sonra hesap sayfandaki İndirmeler'den macOS ya da Windows'u seç. Masaüstü uygulaması ctx'i içerir; komut satırı indirmesi yalnız terminalde kullanmak içindir.",
+      s3h:"Terminalini <em>bağla.</em>", s3p:"<code>ctx login</code> çalıştır. Tarayıcın hesap sayfasını açar; giriş yaptığında <b>Terminal bağlandı</b> yazar ve oturum macOS Anahtar Zinciri'ne kaydedilir. Bu yapılmadan diğer komutlar çalışmaz.",
+      s4h:"Kasayı oluştur ve <em>projeni ekle.</em>", s4p:"Bunları proje klasörünün içinde çalıştır. Kasa şifrelidir ve <code>~/.venq</code> içinde durur; projene hiçbir şey yazılmaz.",
+      s5h:"Önemli olanı <em>kaydet.</em>", s5p:"Her kaydın bir türü var. Sırlar otomatik maskelenir, tekrarlar reddedilir, proje dışındaki dosyalar kabul edilmez.",
+      k:"Tür", use:"Ne için", k1:"Sıradaki AI'ın uyması gereken kararlar. Önemli olanlara --pin ekle.", k2:"Çatılar, sürümler, portlar, servisler.",
+      k3:"Henüz cevaplanmamış sorular.", k4:"Sırada ne yapılacağı.", k5:"Proje içindeki bir dosya, --path ile.", k6:"Nasıl çalışmayı sevdiğin; tüm projelerde geçerli olsun diye --personal ekle.",
+      s6h:"<em>Sıradaki AI'a</em> aktar.", s6p:"Önce önizlemeyi yazdır. Doğru görünüyorsa aracın okuduğu yere yaz. Gizli kayıtlar kasadan hiç çıkmaz.",
+      fh:"Bir şey <em>ters giderse.</em>",
+      f1:"Henüz bağlanmadın. ctx login çalıştır ve girişi beş dakika içinde tamamla.",
+      f2:"Dosya kayıtlı projenin dışında (ya da dışarıyı gösteren bir symlink). Bu bir güvenlik kuralı.",
+      f3:"Proje klasörüne gir ya da --project ad ver. Liste için: ctx project list.",
+      f4:"Anahtar Zinciri kaydı silinmiş. Kasa onsuz açılamaz; ayrıntı için ctx doctor çalıştır.",
+      home:"Ana sayfa"
+    }
+  };
+  const EN = {};
+  document.querySelectorAll("[data-t]").forEach(el => EN[el.dataset.t] = el.textContent);
+  document.querySelectorAll("[data-t-html]").forEach(el => EN[el.dataset.tHtml] = el.innerHTML);
+  EN.play = "Play";
+  let lang = "en";
+  const forced = new URLSearchParams(location.search).get("lang");
+  try { lang = (forced === "tr" || forced === "en") ? forced : sessionStorage.getItem("venq-lang") || "en"; } catch (_) {}
+  const t = k => (lang === "tr" ? T.tr[k] : undefined) ?? EN[k];
+  const playBtn = document.getElementById("pPlay");
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-t]").forEach(el => { if (el !== playBtn) el.textContent = t(el.dataset.t); });
+    document.querySelectorAll("[data-t-html]").forEach(el => el.innerHTML = t(el.dataset.tHtml));
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    document.getElementById("shot").src = `img/account-${lang}.png`;
+    playBtn.textContent = t(paused ? "play" : "pause");
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+    lang = b.dataset.lang; try { sessionStorage.setItem("venq-lang", lang); } catch (_) {} applyLang();
+  }));
+
+  // ---- terminal player: replays the recorded session ----
+  const screen = document.getElementById("screen"), prog = document.getElementById("prog");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let session = [], paused = false, speed = 1, idx = 0, timer = null;
+  const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+  function outHtml(o) {
+    return o.split("\n").map(l => {
+      const e = esc(l);
+      if (l.startsWith("error:")) return `<span class="err">${e}</span>`;
+      if (l.startsWith("warning:")) return `<span class="warn">${e}</span>`;
+      if (l.startsWith("#")) return `<span class="h">${e}</span>`;
+      return e;
+    }).join("\n");
+  }
+  const wait = ms => new Promise(r => { timer = setTimeout(r, ms / speed); });
+  async function until() { while (paused) await new Promise(r => setTimeout(r, 120)); }
+  async function play(from) {
+    const run = ++playId;
+    for (idx = from; idx < session.length; idx++) {
+      const { cmd, out } = session[idx];
+      const line = document.createElement("div");
+      screen.appendChild(line);
+      for (let i = 0; i <= cmd.length; i++) {
+        await until(); if (run !== playId) return;
+        line.innerHTML = `<span class="p">$ </span><span class="cmd">${esc(cmd.slice(0, i))}</span><span class="caret"></span>`;
+        screen.scrollTop = screen.scrollHeight;
+        await wait(i === cmd.length ? 380 : 26);
+      }
+      if (run !== playId) return;
+      line.innerHTML = `<span class="p">$ </span><span class="cmd">${esc(cmd)}</span>`;
+      if (out) { const o = document.createElement("div"); o.innerHTML = outHtml(out); screen.appendChild(o); }
+      screen.appendChild(document.createElement("br"));
+      screen.scrollTop = screen.scrollHeight;
+      prog.style.width = ((idx + 1) / session.length * 100) + "%";
+      await until(); if (run !== playId) return;
+      await wait(out.split("\n").length > 5 ? 2600 : 900);
+    }
+    await wait(6000); if (run === playId) restart();
+  }
+  let playId = 0;
+  function showAll() {
+    screen.innerHTML = session.map(({ cmd, out }) => `<div><span class="p">$ </span><span class="cmd">${esc(cmd)}</span></div><div>${outHtml(out)}</div><br>`).join("");
+    prog.style.width = "100%";
+  }
+  function restart() { clearTimeout(timer); screen.innerHTML = ""; prog.style.width = "0"; paused = false; playBtn.textContent = t("pause"); play(0); }
+  playBtn.addEventListener("click", () => { paused = !paused; playBtn.textContent = t(paused ? "play" : "pause"); });
+  document.getElementById("pRestart").addEventListener("click", restart);
+  document.getElementById("pSpeed").addEventListener("click", e => { speed = speed === 1 ? 2 : speed === 2 ? 4 : 1; e.currentTarget.textContent = speed + "×"; });
+
+  applyLang();
+  fetch("petek-session.json").then(r => r.json()).then(s => {
+    session = s;
+    if (reduce) { paused = true; playBtn.textContent = t("play"); showAll(); } else play(0);
+  }).catch(() => { screen.textContent = "Recording could not be loaded."; });
+})();
+</script>
+<script src="config.js"></script>
+<script src="track.js"></script>
+<script src="account-chip.js?v=4"></script>
+</body>
+</html>
