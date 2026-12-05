@@ -468,7 +468,7 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
       <div class="mac-hint" data-i18n="demo.open">Click venQ to open the demo</div>
       <div class="mac-win" id="macWin" aria-hidden="true">
         <div class="mac-tb"><button class="tl r" id="macClose" type="button" tabindex="-1" aria-label="Close"></button><i class="tl y"></i><i class="tl g"></i><span>venQ</span></div>
-        <video id="demoVideo" muted loop playsinline preload="metadata" poster="media/venq-demo-en.jpg?v=6" aria-label="venQ product demo"></video>
+        <video id="demoVideo" muted loop playsinline preload="metadata" poster="media/venq-demo-en.jpg?v=7" aria-label="venQ product demo"></video>
       </div>
       <div class="mac-dock"><button class="mac-app" id="macApp" type="button" aria-label="Open the venQ demo"><svg viewBox="5 5.5 54 54" fill="none" aria-hidden="true"><path fill="currentColor" d="M7 9.5C21.5 11.5 31 27 33.2 55 19.5 51 8.6 36 7 9.5Z"/><path fill="currentColor" fill-opacity=".42" d="M57 9.5C42.5 11.5 33 27 30.8 55 44.5 51 55.4 36 57 9.5Z"/></svg><span class="mac-dot"></span></button></div>
     </figure>
@@ -964,7 +964,7 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
   const mac = document.getElementById("demo"), macApp = document.getElementById("macApp"),
         macWin = document.getElementById("macWin"), macClose = document.getElementById("macClose"),
         macClock = document.getElementById("macClock");
-  let inView = false, opened = false;
+  let inView = false, opened = false, userClosed = false;
   function updateBtn() {
     const showPlay = !opened || paused;
     toggle.innerHTML = showPlay ? ICON_PLAY : ICON_PAUSE;
@@ -985,7 +985,7 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
     }, reduce ? 0 : 320);
   }
   function closeApp() {
-    opened = false;
+    opened = false; userClosed = true;
     mac.classList.remove("open"); macWin.setAttribute("aria-hidden", "true"); macClose.tabIndex = -1;
     vid.pause(); updateBtn();
   }
@@ -997,16 +997,17 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
   function tick() { macClock.textContent = new Date().toLocaleString(lang === "tr" ? "tr-TR" : "en-US", { weekday: "short", hour: "2-digit", minute: "2-digit" }); }
   tick(); setInterval(tick, 30000);
   function setVideoLang(l) {
-    const src = `media/venq-demo-${l}.mp4?v=6`;
+    const src = `media/venq-demo-${l}.mp4?v=7`;
     if (vid.getAttribute("src") !== src) {
       const at = vid.currentTime || 0;
-      vid.poster = `media/venq-demo-${l}.jpg?v=6`;
+      vid.poster = `media/venq-demo-${l}.jpg?v=7`;
       vid.src = src;
       vid.addEventListener("loadedmetadata", () => { try { vid.currentTime = at; } catch (_) {} syncVideo(); }, { once: true });
     }
     tick(); updateBtn();
   }
-  new IntersectionObserver(es => { inView = es[0].isIntersecting; syncVideo(); }, { threshold: 0.35 }).observe(mac);
+  // Scrolled into view: the dock icon launches the demo on its own (unless the visitor closed it).
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView && !opened && !userClosed) setTimeout(() => { if (inView && !opened && !userClosed) openApp(); }, reduce ? 0 : 450); syncVideo(); }, { threshold: 0.35 }).observe(mac);
   toggle.addEventListener("click", () => { if (!opened) { openApp(); return; } paused = !paused; updateBtn(); syncVideo(); });
 
   let saved = null;
