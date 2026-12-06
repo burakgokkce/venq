@@ -7,7 +7,7 @@ window.VENQ_CONFIG = {
   // Owner account for the password-only admin panel (Supabase e-mail sign-in).
   adminEmail: "burakgokkce@gmail.com",
   // Where "e-mail us" for a paid plan goes.
-  contactEmail: "burakgokkce@gmail.com",
+  contactEmail: "hello@getvenqai.com",
   releaseFile: "ctx-macos-arm64.tar.gz",
   appFile: "Venq-macos-arm64.dmg",
   appFileWin: "Venq-windows-x64-setup.exe",

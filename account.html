@@ -561,7 +561,7 @@ body{background:radial-gradient(900px 520px at 50% 38%,rgba(143,227,168,.22),tra
     const box = document.getElementById("pContact"), want = q.requested;
     box.hidden = !want || q.unlimited || want === plan;
     if (!box.hidden) {
-      const addr = cfg.contactEmail || "burakgokkce@gmail.com", pn = t(want);
+      const addr = cfg.contactEmail || "hello@getvenqai.com", pn = t(want);
       document.getElementById("cH").textContent = t("cH", pn);
       document.getElementById("cAddr").textContent = addr;
       document.getElementById("cMail").href = "mailto:" + addr + "?subject=" + encodeURIComponent(t("cSubj", pn)) + "&body=" + encodeURIComponent(t("cBody", pn, u.email || ""));
