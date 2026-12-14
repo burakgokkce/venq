@@ -158,6 +158,14 @@ body{background:radial-gradient(900px 520px at 50% 38%,rgba(143,227,168,.22),tra
   <div class="card" id="card">
     <div id="msg" class="notice" hidden role="status"></div>
 
+    <section id="appDone" hidden>
+      <span class="mono" data-t="appKick">venQ app</span>
+      <h1 data-t-html="appH">You're signed in. <em>Open venQ.</em></h1>
+      <p class="lead" data-t="appP">Your browser will ask to open venQ. Choose "Open venQ" and the app continues with your account.</p>
+      <a class="btn ink" id="appOpen" href="#"><span data-t="appBtn">Open venQ</span></a>
+      <p class="fine" data-t="appFine">Nothing happened? Make sure venQ is open, then press the button again. You can close this tab afterwards.</p>
+    </section>
+
     <section id="signedOut">
       <span class="mono" data-t="kicker">Account</span>
       <h1 data-t-html="title">Sign in to <em>install.</em></h1>
@@ -291,6 +299,7 @@ body{background:radial-gradient(900px 520px at 50% 38%,rgba(143,227,168,.22),tra
 (() => {
   const T = {
     en: {
+      appKick: "venQ app", appH: "You're signed in. <em>Open venQ.</em>", appP: "Your browser will ask to open venQ. Choose \"Open venQ\" and the app continues with your account.", appBtn: "Open venQ", appFine: "Nothing happened? Make sure venQ is open, then press the button again. You can close this tab afterwards.",
       kicker: "Account", title: "Sign in to <em>install.</em>",
       lead: "venQ is free to start. Sign in with Google or GitHub to download it and connect your terminal.",
       google: "Continue with Google", github: "Continue with GitHub",
@@ -336,6 +345,7 @@ body{background:radial-gradient(900px 520px at 50% 38%,rgba(143,227,168,.22),tra
       dlFail: "Download is not available yet. Please try again later.", authFail: "Sign-in failed. Please try again.",
     },
     tr: {
+      appKick: "venQ uygulaması", appH: "Giriş tamam. <em>venQ'i aç.</em>", appP: "Tarayıcın venQ'i açmak isteyip istemediğini soracak. \"venQ'i aç\"ı seç; uygulama hesabınla devam eder.", appBtn: "venQ'i aç", appFine: "Bir şey olmadıysa venQ'in açık olduğundan emin ol ve düğmeye tekrar bas. Sonra bu sekmeyi kapatabilirsin.",
       kicker: "Hesap", title: "Kurmak için <em>giriş yap.</em>",
       lead: "venQ ücretsiz başlar. İndirmek ve terminalini bağlamak için Google ya da GitHub ile giriş yap.",
       google: "Google ile devam et", github: "GitHub ile devam et",
@@ -422,6 +432,26 @@ body{background:radial-gradient(900px 520px at 50% 38%,rgba(143,227,168,.22),tra
 
   // Terminal hand-off parameters from `ctx login`; validated before any use.
   const qs = new URLSearchParams(location.search);
+
+  // Desktop-app sign-in, as Cursor and VS Code do it: the app started PKCE and
+  // holds the verifier, so this one-time code is useless without it. The page
+  // only hands the code to the app through venq:// (the browser's "Open venQ?"
+  // prompt) and never exchanges it itself.
+  if (qs.get("app_cb") === "1") {
+    const code = qs.get("code") || "", s = qs.get("s") || "";
+    if (/^[\w-]{8,200}$/.test(code) && /^\d{4,5}\.[0-9a-f]{32}$/.test(s)) {
+      const link = "venq://auth?code=" + encodeURIComponent(code) + "&s=" + s;
+      document.getElementById("signedOut").hidden = true;
+      document.getElementById("appDone").hidden = false;
+      const a = document.getElementById("appOpen"); a.href = link;
+      history.replaceState(null, "", location.pathname);
+      window.lkTrack && window.lkTrack("app_handoff", {});
+      setTimeout(() => { location.href = link; }, 250);
+      return;
+    }
+    show("authFail", "err");
+    return;
+  }
   const cliPort = Number(qs.get("cli_port"));
   const cliState = qs.get("state") || "";
   const fromApp = qs.get("app") === "1";
