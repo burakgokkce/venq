@@ -1,8 +1,8 @@
 // Public Supabase settings. The publishable key is meant to be public; access
 // is enforced by Supabase Auth, RLS and the RPC checks in supabase/migrations.
 window.VENQ_CONFIG = {
-  supabaseUrl: "https://hmofhwvcyyrevxsarkfb.supabase.co",
-  supabaseAnonKey: "sb_publishable_zKD91Qn9puqRDkq-NG9pxg_6GSx0l3j",
+  supabaseUrl: "https://lpeczcgnxojgfxaxnwdf.supabase.co",
+  supabaseAnonKey: "sb_publishable_VoEj5c-nI1mvVur0SkqKuA_LonWXhNK",
   releaseBucket: "releases",
   // Owner account for the password-only admin panel (Supabase e-mail sign-in).
   adminEmail: "burakgokkce@gmail.com",
