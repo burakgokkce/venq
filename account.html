@@ -620,6 +620,10 @@ body{background:radial-gradient(900px 520px at 50% 38%,rgba(143,227,168,.22),tra
     // waits on Chrome's local network permission prompt and can hang there.
     // The app answers with a redirect to the home page (venq:// when the app started it).
     window.lkTrack("cli_connected", {}, session.access_token);
+    // The site's strict-origin-when-cross-origin policy makes Chrome send
+    // "Origin: null" on a post from https to http://127.0.0.1, which the app
+    // rejects. Send the bare origin for this hand-off (no path or query).
+    const rp = document.createElement("meta"); rp.name = "referrer"; rp.content = "origin"; document.head.appendChild(rp);
     const f = document.createElement("form");
     f.method = "POST"; f.action = `http://127.0.0.1:${cliPort}/callback`; f.hidden = true;
     for (const [k, v] of Object.entries({ state: cliState, access_token: session.access_token, refresh_token: session.refresh_token })) {
