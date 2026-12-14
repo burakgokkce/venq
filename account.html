@@ -424,6 +424,7 @@ body{background:radial-gradient(900px 520px at 50% 38%,rgba(143,227,168,.22),tra
   const qs = new URLSearchParams(location.search);
   const cliPort = Number(qs.get("cli_port"));
   const cliState = qs.get("state") || "";
+  const fromApp = qs.get("app") === "1";
   const fromCli = Number.isInteger(cliPort) && cliPort >= 1024 && cliPort <= 65535 && /^[0-9a-f]{32}$/.test(cliState);
 
   // Web sign-in: come back to the home page (and start the download asked for),
@@ -465,7 +466,7 @@ body{background:radial-gradient(900px 520px at 50% 38%,rgba(143,227,168,.22),tra
   buttons.forEach(b => b.addEventListener("click", async () => {
     window.lkTrack("signin_start", { provider: b.dataset.provider, cli: fromCli });
     buttons.forEach(x => x.disabled = true);
-    const back = location.origin + location.pathname + (fromCli ? `?cli_port=${cliPort}&state=${cliState}` : webBack());
+    const back = location.origin + location.pathname + (fromCli ? `?cli_port=${cliPort}&state=${cliState}${fromApp ? "&app=1" : ""}` : webBack());
     const { error } = await sb.auth.signInWithOAuth({ provider: b.dataset.provider, options: { redirectTo: back } });
     if (error) { show("authFail", "err"); buttons.forEach(x => x.disabled = false); }
   }));
@@ -614,32 +615,20 @@ body{background:radial-gradient(900px 520px at 50% 38%,rgba(143,227,168,.22),tra
     connected = true;
     const box = document.getElementById("cliBox"), st = document.getElementById("cliStatus");
     box.hidden = false; st.className = "notice"; st.textContent = t("cliWait");
-    try {
-      const r = await fetch(`http://127.0.0.1:${cliPort}/callback`, {
-        method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ state: cliState, access_token: session.access_token, refresh_token: session.refresh_token }),
-      });
-      if (!r.ok) throw new Error(String(r.status));
-      st.className = "notice ok"; st.textContent = t("cliOk");
-      done("cli");
-      dropCliCopy();
-      window.lkTrack("cli_connected", {}, session.access_token);
-      setTimeout(() => location.replace("index.html?app=connected"), 900);
-    } catch (_) {
-      // Browsers may block a page from calling this computer in the background.
-      // A normal form post (a page visit) still reaches the app, which then
-      // sends the browser back to the home page.
-      window.lkTrack("cli_connect_fallback", {}, session.access_token);
-      const f = document.createElement("form");
-      f.method = "POST"; f.action = `http://127.0.0.1:${cliPort}/callback`; f.hidden = true;
-      for (const [k, v] of Object.entries({ state: cliState, access_token: session.access_token, refresh_token: session.refresh_token })) {
-        const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i);
-      }
-      document.body.appendChild(f);
-      dropCliCopy();
-      f.submit();
-      setTimeout(() => { st.className = "notice err"; st.textContent = t("cliFail"); }, 6000);
+    // Hand the session to the app with a normal page visit (a form post), as
+    // other CLI and desktop sign-ins do. A background fetch to this computer
+    // waits on Chrome's local network permission prompt and can hang there.
+    // The app answers with a redirect to the home page (venq:// when the app started it).
+    window.lkTrack("cli_connected", {}, session.access_token);
+    const f = document.createElement("form");
+    f.method = "POST"; f.action = `http://127.0.0.1:${cliPort}/callback`; f.hidden = true;
+    for (const [k, v] of Object.entries({ state: cliState, access_token: session.access_token, refresh_token: session.refresh_token })) {
+      const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i);
     }
+    document.body.appendChild(f);
+    dropCliCopy();
+    f.submit();
+    setTimeout(() => { st.className = "notice err"; st.textContent = t("cliFail"); }, 8000);
     history.replaceState(null, "", location.pathname);
   }
   // Hand the session over: drop the browser's copy (no server sign-out).
