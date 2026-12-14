@@ -162,6 +162,51 @@ h2 em{font-style:italic;color:var(--forest)}
 .light .badge.now{color:var(--forest);border-color:rgba(30,107,71,.35)}
 .light .badge.soon{color:var(--muted-l);border-color:var(--line-l)}
 
+/* what's new */
+#new{background:var(--paper2)}
+#new .nhead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+#new .nhead .sub{margin-bottom:0}
+.rel{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);border:1px solid rgba(30,107,71,.3);border-radius:999px;padding:7px 14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.rel i{width:7px;height:7px;border-radius:50%;background:var(--forest);box-shadow:0 0 0 4px rgba(30,107,71,.15)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.nc{background:var(--card);border:1px solid var(--line-l);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.nc:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(11,11,14,.35)}
+.nc.w3{grid-column:span 3}.nc.w2{grid-column:span 2}.nc.w4{grid-column:span 4}
+.nc .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--forest)}
+.nc h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05}
+.nc p{color:var(--muted-l);font-size:15px;max-width:520px}
+.nc .vis{margin-top:auto;padding-top:14px}
+.nc.ink{background:var(--ink);color:var(--fg);border-color:var(--ink)}
+.nc.ink p{color:var(--muted-d)}.nc.ink .k{color:var(--signal)}
+.xr-v{background:var(--ink);border-radius:14px;padding:14px 16px;font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--fg)}
+.xr-v div{display:grid;grid-template-columns:86px 1fr;gap:10px;border-top:1px solid var(--line-d);padding:5px 0}
+.xr-v div:first-child{border-top:0}
+.xr-v span{color:var(--muted-d);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.xr-v .w{color:var(--amber)}
+.sv-v{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sv-v b{font-family:var(--serif);font-weight:400;font-size:64px;line-height:.9;color:var(--signal)}
+.sv-v small{color:var(--muted-d)}
+.sv-v em{font-style:normal;font-size:22px;font-weight:600;width:100%}
+.est{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(233,184,114,.4);border-radius:999px;padding:2px 8px;align-self:flex-start}
+.map-v{width:100%;height:auto;display:block;background:var(--ink);border-radius:14px}
+.map-v .ln{stroke:rgba(233,237,229,.08)}
+.map-v .ed{fill:none;stroke:rgba(233,237,229,.22);stroke-width:1.5}
+.map-v .ed.on{stroke:var(--signal);stroke-width:2}
+.map-v text{fill:#8C9389;font-family:var(--mono);font-size:9px;letter-spacing:.08em}
+.ex-v{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ex-v div{border:1px solid var(--line-l);border-radius:14px;padding:14px;background:var(--paper)}
+.ex-v b{display:block;font-size:15px}
+.ex-v small{color:var(--muted-l);font-size:12.5px;line-height:1.4;display:block;margin-top:3px}
+.ph-v{display:grid;gap:8px}
+.ph-n{background:rgba(233,237,229,.08);border:1px solid var(--line-d);border-radius:16px;padding:11px 14px;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;font-size:13px;line-height:1.35}
+.ph-n .ic{width:30px;height:30px;border-radius:8px;background:var(--signal);color:var(--ink);display:grid;place-items:center;font-family:var(--serif);font-size:19px}
+.ph-n b{display:block;font-weight:600}
+.ph-n span{color:var(--muted-d)}
+.ph-n time{color:var(--muted-d);font-size:11px;align-self:start}
+.pill b.new{background:var(--forest);color:#F3F7F1}
+@media (max-width:1020px){.nc.w2,.nc.w3,.nc.w4{grid-column:span 3}}
+@media (max-width:760px){.ph-g{grid-template-columns:1fr!important}.bento{grid-template-columns:1fr}.nc.w2,.nc.w3,.nc.w4{grid-column:auto}.nc h3{font-size:30px}.sv-v b{font-size:52px}.ex-v{grid-template-columns:1fr}}
+
 /* agents */
 .agents{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -425,6 +470,7 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
       <svg class="bm" viewBox="5 5.5 54 54" fill="none" aria-hidden="true"><path fill="currentColor" d="M7 9.5C21.5 11.5 31 27 33.2 55 19.5 51 8.6 36 7 9.5Z"/><path fill="currentColor" fill-opacity=".42" d="M57 9.5C42.5 11.5 33 27 30.8 55 44.5 51 55.4 36 57 9.5Z"/></svg><span class="wm">venQ</span>
   </a>
     <div class="links" id="links">
+      <a href="#new" data-i18n="nav.new">What's new</a>
       <a href="#memory" data-i18n="nav.memory">Memory</a>
       <a href="#security" data-i18n="nav.security">Security</a>
       <a href="#integrations" data-i18n="nav.integrations">Integrations</a>
@@ -449,7 +495,7 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
 <div class="hero" id="top">
   <svg id="topo" aria-hidden="true"></svg>
   <div class="wrap">
-    <a class="pill" href="#install"><b data-i18n="hero.tag">PREVIEW</b><span data-i18n="hero.pill">Encrypted vault and handoff are ready to try</span> <span aria-hidden="true">↗</span></a>
+    <a class="pill" href="#new"><b class="new" data-i18n="hero.tag">NEW</b><span data-i18n="hero.pill">Project X-ray, map, savings counter and phone alerts are here</span> <span aria-hidden="true">↗</span></a>
     <div class="hero-grid">
       <h1 data-i18n-html="hero.title">Explain your project once.<br><em>Every AI remembers.</em><br><span class="h3l" data-hl="2">Not one security hole ships.</span></h1>
       <div>
@@ -495,6 +541,71 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
       <div class="row reveal"><span class="mono">M.01</span><h3 data-i18n="mem.c1h">Memory Vault</h3><p data-i18n="mem.c1p">Preferences, decisions, stack, tasks and sources as separate records. Versioned, pinnable, private when you say so.</p><span class="badge now" data-i18n="b.now">In preview</span></div>
       <div class="row reveal"><span class="mono">M.02</span><h3 data-i18n="mem.c2h">Context Engine</h3><p data-i18n="mem.c2p">Secrets are masked before anything is saved. Duplicates are rejected. Search ranks pinned and recent decisions first.</p><span class="badge now" data-i18n="b.now">In preview</span></div>
       <div class="row reveal"><span class="mono">M.03</span><h3 data-i18n="mem.c3h">Handoff</h3><p data-i18n="mem.c3p">One versioned JSON or Markdown package, identical for every tool, private records left behind. Preview first, write when you choose.</p><span class="badge now" data-i18n="b.now">In preview</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="new" class="light">
+  <div class="wrap">
+    <p class="num mono scramble">New · December update</p>
+    <div class="nhead">
+      <div>
+        <h2 class="reveal" data-i18n-html="nw.h">Your project memory, <em>now fills itself.</em></h2>
+        <p class="sub reveal" data-i18n="nw.s">Five new features in the latest venQ for macOS and Windows. Update by downloading again; your vault and projects stay as they are.</p>
+      </div>
+      <span class="rel reveal"><i></i><span data-i18n="nw.rel">Live now · macOS &amp; Windows</span></span>
+    </div>
+    <div class="bento">
+      <article class="nc w4 reveal">
+        <span class="k" data-i18n="nw.1k">Project X-ray</span>
+        <h3 data-i18n="nw.1h">Day-one memory, without typing a word.</h3>
+        <p data-i18n="nw.1p">The first time venQ meets a project it reads the folder and writes a starter memory: stack, commands, layout, entry points and the files to handle with care. Every connected AI sees it in its first message.</p>
+        <div class="vis"><div class="xr-v" aria-hidden="true">
+          <div><span data-i18n="nw.1a">Stack</span><b>Next.js, React, Supabase, Tailwind</b></div>
+          <div><span data-i18n="nw.1b">Commands</span>pnpm run dev · build · test</div>
+          <div><span data-i18n="nw.1c">Layout</span>app/ · components/ · lib/ · supabase/</div>
+          <div><span data-i18n="nw.1d">Watch out</span><b class="w" data-i18n="nw.1e">.env.local may hold secrets; keep it out of AI and git</b></div>
+        </div></div>
+      </article>
+      <article class="nc w2 ink reveal">
+        <span class="k" data-i18n="nw.2k">Savings counter</span>
+        <h3 data-i18n="nw.2h">See what venQ saves you.</h3>
+        <p data-i18n="nw.2p">Every time an AI takes context from venQ instead of re-reading your project, the tokens and dollars saved add up.</p>
+        <div class="vis sv-v" aria-label="Sample"><b data-i18n="nw.2n">612,400</b><small data-i18n="nw.2t">tokens this month</small><em data-i18n="nw.2u">≈ $1.84</em><span class="est" data-i18n="nw.2e">Estimate · sample</span></div>
+      </article>
+      <article class="nc w3 ink reveal">
+        <span class="k" data-i18n="nw.3k">Project map</span>
+        <h3 data-i18n="nw.3h">Decisions on a timeline.</h3>
+        <p data-i18n="nw.3p">Decisions, tasks, rules and open questions by date. Click one and the notes linked to it light up.</p>
+        <div class="vis"><svg class="map-v" viewBox="0 0 420 150" role="img" aria-label="Project map sample">
+          <line class="ln" x1="0" x2="420" y1="40" y2="40"/><line class="ln" x1="0" x2="420" y1="75" y2="75"/><line class="ln" x1="0" x2="420" y1="110" y2="110"/>
+          <text x="10" y="28" data-i18n="nw.3a">DECISION</text><text x="10" y="64" data-i18n="nw.3b">TASK</text><text x="10" y="99" data-i18n="nw.3c">QUESTION</text>
+          <path class="ed on" d="M120,30 Q170,0 220,64"/><path class="ed" d="M120,30 Q220,-10 300,100"/><path class="ed on" d="M220,64 Q260,40 340,30"/>
+          <circle cx="120" cy="30" r="8" fill="#8FE3A8" stroke="#F3F7F1" stroke-width="2"/><circle cx="220" cy="64" r="7" fill="#8DB7F0"/><circle cx="300" cy="100" r="7" fill="#EE8A84" opacity=".35"/><circle cx="340" cy="30" r="7" fill="#8FE3A8"/><circle cx="380" cy="64" r="7" fill="#8DB7F0" opacity=".35"/>
+        </svg></div>
+      </article>
+      <article class="nc w3 reveal">
+        <span class="k" data-i18n="nw.4k">One-click export</span>
+        <h3 data-i18n="nw.4h">Hand the project over in one file.</h3>
+        <p data-i18n="nw.4p">The project's decisions, tasks and notes as a clean document, for a new teammate or a client handover.</p>
+        <div class="vis ex-v">
+          <div><b>PDF</b><small data-i18n="nw.4a">Print-ready, one click to Save as PDF</small></div>
+          <div><b>Notion</b><small data-i18n="nw.4b">Markdown that imports straight into Notion</small></div>
+        </div>
+      </article>
+      <article class="nc w6 ink reveal" style="grid-column:1/-1">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center" class="ph-g">
+          <div>
+            <span class="k" data-i18n="nw.5k">Phone notifications</span>
+            <h3 data-i18n="nw.5h">Walk away. venQ will ping you.</h3>
+            <p data-i18n="nw.5p">A push on your phone when a long AI task ends or a scan finds a critical issue. Free with the ntfy app, no account. Only a short summary is sent: never code, paths or keys.</p>
+          </div>
+          <div class="ph-v" aria-hidden="true">
+            <div class="ph-n"><span class="ic">V</span><div><b data-i18n="nw.5a">shop-app — fix finished</b><span data-i18n="nw.5b">3 issues closed, 0 left.</span></div><time data-i18n="nw.5t">now</time></div>
+            <div class="ph-n"><span class="ic">V</span><div><b data-i18n="nw.5c">api — 1 critical issue</b><span data-i18n="nw.5d">Open venQ and press Fix.</span></div><time>12m</time></div>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -682,7 +793,7 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
         <p class="fmeta" data-i18n="ft.os">macOS and Windows · Linux next</p>
       </div>
       <nav aria-labelledby="fc1"><h3 id="fc1" data-i18n="ft.c1">Product</h3>
-        <a href="#memory" data-i18n="nav.memory">Memory</a><a href="#security" data-i18n="nav.security">Security</a><a href="#integrations" data-i18n="nav.integrations">Integrations</a><a href="#pricing" data-i18n="nav.pricing">Pricing</a></nav>
+        <a href="#new" data-i18n="nav.new">What's new</a><a href="#memory" data-i18n="nav.memory">Memory</a><a href="#security" data-i18n="nav.security">Security</a><a href="#integrations" data-i18n="nav.integrations">Integrations</a><a href="#pricing" data-i18n="nav.pricing">Pricing</a></nav>
       <nav aria-labelledby="fc2"><h3 id="fc2" data-i18n="ft.c2">Get started</h3>
         <a href="guide.html" data-i18n="ft.guide">Install guide</a><a href="account.html" data-i18n="ft.acct">Sign in / account</a><a href="#demo" data-i18n="ft.demo">Product demo</a><a href="#install" data-i18n="ft.first">First handoff</a></nav>
       <nav aria-labelledby="fc3"><h3 id="fc3" data-i18n="ft.c3">Trust</h3>
@@ -766,7 +877,26 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
   const TR = {
     "skip":"İçeriğe geç",
     "nav.memory":"Hafıza","nav.security":"Güvenlik","nav.integrations":"Entegrasyonlar","nav.privacy":"Gizlilik","nav.pricing":"Fiyat","nav.docs":"Doküman","nav.cta":"venQ'i edin",
-    "hero.tag":"ÖNİZLEME","hero.pill":"Şifreli kasa ve aktarım denemeye hazır",
+    "hero.tag":"YENİ","hero.pill":"Proje röntgeni, harita, tasarruf sayacı ve telefon bildirimleri geldi",
+    "nav.new":"Yenilikler",
+    "nw.h":"Proje hafızan artık <em>kendiliğinden doluyor.</em>",
+    "nw.s":"macOS ve Windows için en güncel venQ'de beş yeni özellik. Güncellemek için yeniden indirmen yeterli; kasan ve projelerin olduğu gibi kalır.",
+    "nw.rel":"Yayında · macOS ve Windows",
+    "nw.1k":"Proje röntgeni","nw.1h":"İlk günden dolu hafıza, tek kelime yazmadan.",
+    "nw.1p":"venQ bir projeyle ilk tanıştığında klasörü okur ve başlangıç hafızası çıkarır: teknoloji, komutlar, mimari, giriş noktaları ve dikkat edilmesi gereken dosyalar. Bağlı her AI bunu ilk mesajda görür.",
+    "nw.1a":"Teknoloji","nw.1b":"Komutlar","nw.1c":"Mimari","nw.1d":"Dikkat","nw.1e":".env.local gizli anahtar içerebilir; AI'a ve git'e verme",
+    "nw.2k":"Tasarruf sayacı","nw.2h":"venQ'in sana ne kazandırdığını gör.",
+    "nw.2p":"AI aracın projeni baştan okumak yerine bağlamı venQ'den her aldığında, kazandığın token ve dolar birikir.",
+    "nw.2n":"612.400","nw.2u":"≈ $1,84","nw.2t":"token bu ay","nw.2e":"Tahmini · örnek",
+    "nw.3k":"Proje haritası","nw.3h":"Kararlar bir zaman çizelgesinde.",
+    "nw.3p":"Kararlar, görevler, kurallar ve açık sorular tarih sırasıyla. Birine tıkla, bağlı olduğu notlar parlasın.",
+    "nw.3a":"KARAR","nw.3b":"GÖREV","nw.3c":"SORU",
+    "nw.4k":"Tek tıkla dışa aktarma","nw.4h":"Projeyi tek dosyayla teslim et.",
+    "nw.4p":"Projenin kararları, görevleri ve notları derli toplu bir belge olarak: yeni ekip üyesi ya da müşteri teslimi için.",
+    "nw.4a":"Yazdırmaya hazır, tek tıkla PDF olarak kaydet","nw.4b":"Notion'a doğrudan içe aktarılan Markdown",
+    "nw.5k":"Telefon bildirimi","nw.5h":"Bilgisayardan kalk. venQ haber verir.",
+    "nw.5p":"Uzun bir AI görevi bitince ya da tarama kritik bir açık bulunca telefonuna bildirim gelir. Ücretsiz ntfy uygulamasıyla, hesap gerekmeden. Yalnızca kısa bir özet gider: kod, dosya yolu ya da anahtar asla.",
+    "nw.5a":"shop-app — düzeltme bitti","nw.5b":"3 açık kapandı, 0 kaldı.","nw.5t":"şimdi","nw.5c":"api — 1 kritik açık","nw.5d":"venQ'i aç ve Düzelt'e bas.",
     "hero.title":"Projeni bir kez anlat.<br><em>Her AI hatırlasın.</em><br><span class=\"h3l\" data-hl=\"2\">Tek bir açık bile kalmasın.</span>",
     "hero.lede":"Claude Code, Codex, Cursor, Gemini: hangisini açarsan aç, projenin kararları ve kuralları zaten orada. Güvenlik açıkları sen yayına almadan yakalanır. Şifreli ve yalnızca senin bilgisayarında.",
     "hero.cta1":"Önizlemeyi kur","hero.cta2":"Demoyu izle","hero.note":"Ücretsiz · Apple silicon ve Windows 10/11 · İndirmek için kayıt gerekmez",
@@ -809,7 +939,7 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
     "ft.c1":"Ürün","ft.c2":"Başla","ft.c3":"Güven","ft.guide":"Kurulum kılavuzu","ft.acct":"Giriş / hesap","ft.demo":"Ürün demosu","ft.first":"İlk aktarım",
     "ft.enc":"Şifreli kasa senin bilgisayarında","ft.nocode":"Kodun asla yüklenmez","ft.c4":"İletişim","ft.sup":"Destek","ft.contact":"Soru, geri bildirim ve iş birlikleri","ft.rights":"Tüm hakları saklıdır.","ft.top":"Başa dön"
   };
-  const NUMS_TR = ["01 · Hafıza","02 · Güvenlik ajanları","03 · Entegrasyonlar","04 · Gizlilik","05 · Geliştirici önizlemesi","06 · Fiyat"];
+  const NUMS_TR = ["01 · Hafıza","Yeni · Aralık güncellemesi","02 · Güvenlik ajanları","03 · Entegrasyonlar","04 · Gizlilik","05 · Geliştirici önizlemesi","06 · Fiyat"];
   const nums = [...document.querySelectorAll(".num")];
   const NUMS_EN = nums.map(n => n.textContent);
 
