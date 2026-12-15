@@ -116,19 +116,19 @@ footer{padding:60px 0;text-align:center;font-size:13px;color:var(--muted)}
       <li class="step">
         <span class="mono">01</span>
         <div>
-          <h2 data-t-html="s1h">Sign in with <em>Google or GitHub.</em></h2>
-          <p data-t="s1p">Open the account page and pick a provider. venQ only receives your name and email; installing is not possible without an account.</p>
-          <div class="shot"><img id="shot" src="img/account-en.png" width="1100" height="760" alt="venQ sign-in page with Google and GitHub buttons" loading="lazy"></div>
+          <h2 data-t-html="s2h">Download and <em>install.</em></h2>
+          <p data-t-html="s2p">No account needed to download: use the <a href="index.html?get=mac">macOS</a> or <a href="index.html?get=win">Windows</a> button. The desktop app includes ctx; the command-line download is for terminal-only use.</p>
+<div class="term"><span class="p">$ </span>tar -xzf ctx-macos-arm64.tar.gz
+<span class="p">$ </span>sudo mv ctx /usr/local/bin/
+<span class="p">$ </span>ctx --version</div>
         </div>
       </li>
       <li class="step">
         <span class="mono">02</span>
         <div>
-          <h2 data-t-html="s2h">Download and <em>install.</em></h2>
-          <p data-t="s2p">After signing in, open Downloads on your account page and pick macOS or Windows. The desktop app includes ctx; the command-line download is for terminal-only use.</p>
-<div class="term"><span class="p">$ </span>tar -xzf ctx-macos-arm64.tar.gz
-<span class="p">$ </span>sudo mv ctx /usr/local/bin/
-<span class="p">$ </span>ctx --version</div>
+          <h2 data-t-html="s1h">Sign in <em>inside the app.</em></h2>
+          <p data-t="s1p">On first launch the app asks you to sign in once with Google or GitHub. venQ only receives your name and email.</p>
+          <div class="shot"><img id="shot" src="img/account-en.png" width="1100" height="760" alt="venQ sign-in page with Google and GitHub buttons" loading="lazy"></div>
         </div>
       </li>
       <li class="step">
@@ -210,8 +210,8 @@ Signed in as you@example.com via github.</div>
       lead:"Yaklaşık beş dakika. Bir kez giriş yaparsın, ctx komutunu kurarsın, projen hakkında önemli olanları kaydedersin ve Claude Code ya da Cursor'a aktarırsın.",
       pause:"Durdur", play:"Oynat", restart:"Baştan",
       cap:"Gerçek çıktı; canlı bir Next.js + Supabase projesinde (Petek) kaydedildi. Giriş adımı aşağıda ayrıca gösteriliyor. Kayıttaki API anahtarı sahte bir örnektir.",
-      s1h:"<em>Google ya da GitHub</em> ile giriş yap.", s1p:"Hesap sayfasını aç ve bir sağlayıcı seç. venQ yalnızca adını ve e-postanı alır; hesap olmadan kurulum yapılamaz.",
-      s2h:"İndir ve <em>kur.</em>", s2p:"Giriş yaptıktan sonra hesap sayfandaki İndirmeler'den macOS ya da Windows'u seç. Masaüstü uygulaması ctx'i içerir; komut satırı indirmesi yalnız terminalde kullanmak içindir.",
+      s1h:"Giriş yap, <em>uygulamanın içinde.</em>", s1p:"Uygulama ilk açılışta bir kez Google ya da GitHub ile giriş ister. venQ yalnızca adını ve e-postanı alır.",
+      s2h:"İndir ve <em>kur.</em>", s2p:"İndirmek için hesap gerekmez: <a href=\"index.html?get=mac\">macOS</a> ya da <a href=\"index.html?get=win\">Windows</a> düğmesini kullan. Masaüstü uygulaması ctx'i içerir; komut satırı indirmesi yalnız terminalde kullanmak içindir.",
       s3h:"Terminalini <em>bağla.</em>", s3p:"<code>ctx login</code> çalıştır. Tarayıcın hesap sayfasını açar; giriş yaptığında <b>Terminal bağlandı</b> yazar ve oturum macOS Anahtar Zinciri'ne kaydedilir. Bu yapılmadan diğer komutlar çalışmaz.",
       s4h:"Kasayı oluştur ve <em>projeni ekle.</em>", s4p:"Bunları proje klasörünün içinde çalıştır. Kasa şifrelidir ve <code>~/.venq</code> içinde durur; projene hiçbir şey yazılmaz.",
       s5h:"Önemli olanı <em>kaydet.</em>", s5p:"Her kaydın bir türü var. Sırlar otomatik maskelenir, tekrarlar reddedilir, proje dışındaki dosyalar kabul edilmez.",
