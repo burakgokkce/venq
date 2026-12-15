@@ -89,13 +89,8 @@ tbody tr:hover,tbody tr.sel{background:rgba(30,107,71,.06)}
   <section id="gate" class="center" hidden>
     <div class="box">
       <h1 style="font-size:38px">Yönetim paneli</h1>
-      <p class="muted" id="gateMsg" style="margin:10px 0 14px">Yönetici şifresini gir.</p>
-      <form id="pwForm" style="display:flex;gap:8px;justify-content:center">
-        <input type="password" id="pw" autocomplete="current-password" placeholder="Yönetici şifresi" aria-label="Yönetici şifresi" required maxlength="200"
-          style="border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;min-width:220px">
-        <button class="btn" type="button" id="pwShow" aria-pressed="false" aria-label="Şifreyi göster">Göster</button>
-        <button class="btn ink" type="submit" id="pwGo">Aç</button>
-      </form>
+      <p class="muted" id="gateMsg" style="margin:10px 0 14px">Yönetici hesabınla (Google) giriş yap.</p>
+      <a class="btn ink" id="gGo" href="account.html?next=admin">Google ile giriş yap</a>
     </div>
   </section>
 
@@ -175,52 +170,24 @@ tbody tr:hover,tbody tr.sel{background:rgba(30,107,71,.06)}
   const label = n => NAMES[n] || n;
 
   if (!cfg.supabaseUrl || !window.supabase) { document.body.innerHTML = "<p style='padding:40px'>config.js eksik.</p>"; return; }
-  // Same sign-in as the site (signed in there = signed in here); the panel itself
-  // is opened with the admin password, checked by the server (lk_admin_unlock).
-  try { Object.keys(localStorage).filter(k => k.startsWith("sb-")).forEach(k => localStorage.removeItem(k)); } catch (_) {}
-  // The panel has its own session (password sign-in of the owner account), kept apart
-  // from the site sign-in and only for this browser tab.
-  const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "lk-admin-auth", storage: window.sessionStorage } });
+  // Same sign-in as the site: the admin account signs in with Google on the account page,
+  // and the server decides who is an admin (lk_is_admin: confirmed e-mail listed in lk_admins).
+  const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "lk-web-auth", storage: window.localStorage } });
 
-  // "Çıkış" locks the panel and ends this tab's admin session; the site sign-in stays.
-  $("signOut").addEventListener("click", async () => { await sb.rpc("lk_admin_lock"); await sb.auth.signOut({ scope: "local" }); location.replace(location.pathname); });
-  $("pwShow").addEventListener("click", () => {
-    const show = $("pw").type === "password";
-    $("pw").type = show ? "text" : "password";
-    $("pwShow").textContent = show ? "Gizle" : "Göster";
-    $("pwShow").setAttribute("aria-pressed", String(show));
-    $("pwShow").setAttribute("aria-label", show ? "Şifreyi gizle" : "Şifreyi göster");
-    $("pw").focus();
-  });
-  $("pwForm").addEventListener("submit", async e => {
-    e.preventDefault();
-    const pw = $("pw").value;
-    $("pwGo").disabled = true; busy = true;
-    // One password: Supabase checks it for the owner account, then the panel checks it again (rate-limited).
-    const { data: cur } = await sb.auth.getSession();
-    if (!cur.session || (cur.session.user.email || "").toLowerCase() !== (cfg.adminEmail || "").toLowerCase()) {
-      const { error: se } = await sb.auth.signInWithPassword({ email: cfg.adminEmail, password: pw });
-      if (se) { busy = false; $("pw").value = ""; $("pwGo").disabled = false; $("gateMsg").innerHTML = `<span class="err">${esc(/rate|too many/i.test(se.message) ? "Çok fazla deneme; biraz sonra tekrar dene." : "Şifre yanlış (hesap girişi kabul etmedi).")}</span>`; return; }
-    }
-    const { data, error } = await sb.rpc("lk_admin_unlock", { p_password: pw });
-    $("pw").value = ""; $("pwGo").disabled = false; busy = false;
-    const msg = { wrong: "Şifre yanlış.", locked: "Çok fazla yanlış deneme; 15 dakika sonra tekrar dene.", not_admin: "Bu hesabın yönetici yetkisi yok." };
-    if (error || data !== "ok") { $("gateMsg").innerHTML = `<span class="err">${esc(error ? error.message : msg[data] || data)}</span>`; return; }
-    const { data: s } = await sb.auth.getSession(); boot(s.session);
-  });
+  // "Çıkış" signs this browser out of venQ (site and panel share the sign-in).
+  $("signOut").addEventListener("click", async () => { await sb.auth.signOut({ scope: "local" }); location.replace(location.pathname); });
 
   let profiles = [], events = [], requests = {}, userFilter = null;
   let busy = false;
 
   async function boot(session) {
     $("who").hidden = !session;
-    if (!session) { $("gate").hidden = false; $("app").hidden = true; $("pw").focus(); return; }
+    if (!session) { $("gate").hidden = false; $("app").hidden = true; return; }
     $("whoEmail").textContent = session.user.email;
     const { data: isAdmin, error } = await sb.rpc("lk_is_admin");
     if (error || !isAdmin) {
-      $("gate").hidden = false; $("app").hidden = true; $("pwForm").hidden = false;
-      $("gateMsg").textContent = "Yönetici şifresini gir.";
-      $("pw").focus();
+      $("gate").hidden = false; $("app").hidden = true;
+      $("gateMsg").textContent = error ? "Yetki kontrol edilemedi, sayfayı yenile." : "Bu hesabın (" + session.user.email + ") yönetici yetkisi yok. Çıkış yapıp yönetici hesabınla gir.";
       return;
     }
     $("gate").hidden = true; $("app").hidden = false;

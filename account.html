@@ -461,8 +461,11 @@ body{background:radial-gradient(900px 520px at 50% 38%,rgba(143,227,168,.22),tra
   // or to a given tab of this page (?tab=pl from the pricing buttons).
   const getOs = ["mac", "win"].includes(qs.get("get")) ? qs.get("get") : "";
   const wantTab = ["ov", "dl", "pl", "pv"].includes(qs.get("tab")) ? qs.get("tab") : "";
-  const webBack = () => wantTab ? `?tab=${wantTab}` : "?next=home" + (getOs ? `&get=${getOs}` : "");
+  const toAdmin = qs.get("next") === "admin";
+  const webBack = () => toAdmin ? "?next=admin" : wantTab ? `?tab=${wantTab}` : "?next=home" + (getOs ? `&get=${getOs}` : "");
   const goHome = session => {
+    // Signed in for the admin panel: go straight there.
+    if (session && toAdmin && !fromCli) { location.replace("admin.html"); return true; }
     if (!session || fromCli || wantTab || !(getOs || qs.get("next") === "home" || qs.has("code"))) return false;
     location.replace("index.html" + (getOs ? `?get=${getOs}` : ""));
     return true;
