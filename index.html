@@ -234,6 +234,47 @@ td:last-child{color:var(--muted-d)}
 tr:last-child td{border-bottom:0}
 .tablewrap{border:1px solid var(--line-d);border-radius:20px;overflow-x:auto;background:var(--ink2)}
 
+
+/* MCP connect + phone */
+.cx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:start}.cx-grid>*{min-width:0}
+.cx-grid .sub{margin-bottom:36px}
+.cx-steps{list-style:none;counter-reset:c;display:grid;gap:0;border-top:1px solid var(--line-l)}
+.cx-steps li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;row-gap:4px;padding:18px 0;border-bottom:1px solid var(--line-l)}
+.cx-steps li::before{content:"0" counter(c);grid-row:span 2;font-family:var(--mono);font-size:12px;color:var(--forest);padding-top:5px}
+.cx-steps b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15}
+.cx-steps span{color:var(--muted-l);font-size:15px}
+.dark-steps,.dark-steps li{border-color:var(--line-d)}
+.dark-steps li::before{color:var(--signal)}.dark-steps span{color:var(--muted-d)}
+.cx-box{background:var(--ink);color:var(--fg);border-radius:24px;padding:22px;box-shadow:0 30px 60px -30px rgba(11,11,14,.45)}
+.cx-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.cx-tabs button{font:inherit;font-size:13px;color:var(--muted-d);background:transparent;border:1px solid var(--line-d);border-radius:999px;padding:7px 13px;cursor:pointer;transition:all .2s}
+.cx-tabs button[aria-selected="true"]{background:var(--signal);color:var(--ink);border-color:var(--signal)}
+.cx-code{position:relative;background:var(--ink2);border:1px solid var(--line-d);border-radius:16px}
+.cx-code pre{margin:0;padding:20px 86px 20px 20px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--signal);white-space:pre}
+.cx-copy{position:absolute;top:12px;right:12px;font:inherit;font-size:12px;color:var(--ink);background:var(--fg);border:0;border-radius:9px;padding:6px 12px;cursor:pointer}
+.cx-copy.ok{background:var(--signal)}
+.cx-note{font-size:12.5px;color:var(--muted-d);margin:10px 4px 18px}
+.cx-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cx-tools div{border:1px solid var(--line-d);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.cx-tools code{font-family:var(--mono);font-size:12px;color:var(--signal)}
+.cx-tools span{font-size:12.5px;color:var(--muted-d)}
+.phone{justify-self:center;width:min(340px,100%);aspect-ratio:9/17;border-radius:46px;padding:12px;background:linear-gradient(160deg,#2A2D33,#0B0B0E);box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 0 0 1px #3A3D44}
+.phone-in{height:100%;border-radius:36px;padding:56px 14px 14px;background:radial-gradient(120% 70% at 50% 0%,rgba(143,227,168,.22),transparent 60%),#111316}
+.phone-time{text-align:center;font-family:var(--serif);font-size:64px;line-height:1;margin-bottom:28px;color:var(--fg)}
+.phone .ph-n{animation:phIn .6s both}.phone .ph-n:nth-child(2){animation-delay:.25s}.phone .ph-n:nth-child(3){animation-delay:.5s}
+@keyframes phIn{from{opacity:0;transform:translateY(-10px)}}
+.lt-v{display:grid;gap:9px}
+.lt-v div{display:grid;grid-template-columns:minmax(0,150px) 1fr auto;gap:10px;align-items:center;font-size:12.5px;color:var(--muted-l)}
+.lt-v i{height:8px;border-radius:99px;background:var(--forest)}
+.lt-v b{white-space:nowrap;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--forest)}
+.lt-v .off i{background:var(--line-l)}.lt-v .off b{color:var(--muted-l)}.lt-v .off span{text-decoration:line-through}
+.lt-v small{font-size:11.5px;color:var(--muted-l)}
+.mc-v{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mc-v span{font-size:12.5px;border:1px solid var(--line-d);border-radius:999px;padding:5px 11px;color:var(--muted-d)}
+.mc-v b{font-family:var(--serif);font-weight:400;font-size:20px;background:var(--signal);color:var(--ink);border-radius:999px;padding:3px 14px}
+@media (max-width:900px){.cx-grid{grid-template-columns:minmax(0,1fr);gap:48px}.cx-tools{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.phone .ph-n{animation:none}}
+
 /* privacy */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
 ol.list{list-style:none;counter-reset:p;border-top:1px solid var(--line-l)}
@@ -474,6 +515,8 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
       <a href="#memory" data-i18n="nav.memory">Memory</a>
       <a href="#security" data-i18n="nav.security">Security</a>
       <a href="#integrations" data-i18n="nav.integrations">Integrations</a>
+      <a href="#connect" data-i18n="nav.connect">MCP</a>
+      <a href="#phone" data-i18n="nav.phone">Phone</a>
       <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
       <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
       <a href="guide.html" data-i18n="nav.docs">Docs</a>
@@ -495,7 +538,7 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
 <div class="hero" id="top">
   <svg id="topo" aria-hidden="true"></svg>
   <div class="wrap">
-    <a class="pill" href="#new"><b class="new" data-i18n="hero.tag">NEW</b><span data-i18n="hero.pill">Project X-ray, map, savings counter and phone alerts are here</span> <span aria-hidden="true">↗</span></a>
+    <a class="pill" href="#new"><b class="new" data-i18n="hero.tag">NEW</b><span data-i18n="hero.pill">MCP for every AI, low-token mode and phone alerts are here</span> <span aria-hidden="true">↗</span></a>
     <div class="hero-grid">
       <h1 data-i18n-html="hero.title">Explain your project once.<br><em>Every AI remembers.</em><br><span class="h3l" data-hl="2">Not one security hole ships.</span></h1>
       <div>
@@ -551,7 +594,7 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
     <div class="nhead">
       <div>
         <h2 class="reveal" data-i18n-html="nw.h">Your project memory, <em>now fills itself.</em></h2>
-        <p class="sub reveal" data-i18n="nw.s">Five new features in the latest venQ for macOS and Windows. Update by downloading again; your vault and projects stay as they are.</p>
+        <p class="sub reveal" data-i18n="nw.s">Seven new features in the latest venQ for macOS and Windows. Update by downloading again; your vault and projects stay as they are.</p>
       </div>
       <span class="rel reveal"><i></i><span data-i18n="nw.rel">Live now · macOS &amp; Windows</span></span>
     </div>
@@ -593,12 +636,31 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
           <div><b>Notion</b><small data-i18n="nw.4b">Markdown that imports straight into Notion</small></div>
         </div>
       </article>
+      <article class="nc w3 reveal">
+        <span class="k" data-i18n="nw.6k">Low-token mode</span>
+        <h3 data-i18n="nw.6h">Less context, same answers.</h3>
+        <p data-i18n="nw.6p">Each AI gets only the records about the task, inside a token budget you set. Pinned rules and the stack always come along.</p>
+        <div class="vis lt-v" aria-label="Example">
+          <div><span data-i18n="nw.6a">Pinned rules · stack</span><i style="width:100%"></i><b data-i18n="nw.6in">kept</b></div>
+          <div><span data-i18n="nw.6b">Notes about the task</span><i style="width:72%"></i><b data-i18n="nw.6in">kept</b></div>
+          <div class="off"><span data-i18n="nw.6c">Old, unrelated notes</span><i style="width:38%"></i><b data-i18n="nw.6out">left out</b></div>
+          <small data-i18n="nw.6d">Budget: 1,500 tokens by default · change it any time</small>
+        </div>
+      </article>
+      <article class="nc w3 ink reveal">
+        <span class="k" data-i18n="nw.7k">MCP for every AI</span>
+        <h3 data-i18n="nw.7h">Claude, Codex, Cursor: one memory.</h3>
+        <p data-i18n="nw.7p">Connect all in one click. What one AI decides, the next one already knows.</p>
+        <div class="vis mc-v" aria-hidden="true"><span>Claude</span><span>Codex</span><span>Cursor</span><span>Gemini</span><span>Antigravity</span><b>venQ</b></div>
+        <a class="btn-link light" href="#connect"><span data-i18n="nw.7go">Connect your tools</span> <span aria-hidden="true">↓</span></a>
+      </article>
       <article class="nc w6 ink reveal" style="grid-column:1/-1">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center" class="ph-g">
           <div>
             <span class="k" data-i18n="nw.5k">Phone notifications</span>
             <h3 data-i18n="nw.5h">Walk away. venQ will ping you.</h3>
             <p data-i18n="nw.5p">A push on your phone when a long AI task ends or a scan finds a critical issue. Free with the ntfy app, no account. Only a short summary is sent: never code, paths or keys.</p>
+            <a class="btn-link light" href="#phone" style="margin-top:6px"><span data-i18n="nw.5go">How it works</span> <span aria-hidden="true">↓</span></a>
           </div>
           <div class="ph-v" aria-hidden="true">
             <div class="ph-n"><span class="ic">V</span><div><b data-i18n="nw.5a">shop-app — fix finished</b><span data-i18n="nw.5b">3 issues closed, 0 left.</span></div><time data-i18n="nw.5t">now</time></div>
@@ -685,10 +747,80 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
   </div>
 </section>
 
+<section id="connect" class="light">
+  <div class="wrap">
+    <p class="num mono scramble">04 · MCP</p>
+    <div class="cx-grid">
+      <div>
+        <h2 class="reveal" data-i18n-html="cx.h">One memory, <em>plugged into every AI.</em></h2>
+        <p class="sub reveal" data-i18n="cx.s">venQ ships its own MCP server. Connect it to Claude, Codex, Cursor, Gemini or any MCP client and they all read and write the same project memory.</p>
+        <ol class="cx-steps reveal">
+          <li><b data-i18n="cx.1h">One click in the app</b><span data-i18n="cx.1p">Open venQ, go to AI tools and press Connect all. venQ finds the tools on your computer and adds itself.</span></li>
+          <li><b data-i18n="cx.2h">Or one line in the terminal</b><span data-i18n="cx.2p">Pick your tool on the right and copy the command or config.</span></li>
+          <li><b data-i18n="cx.3h">Start working</b><span data-i18n="cx.3p">The AI calls venq_context at the start and remembers decisions with venq_remember. Restart the tool once after connecting.</span></li>
+        </ol>
+      </div>
+      <div class="cx-box reveal">
+        <div class="cx-tabs" role="tablist" aria-label="AI tool">
+          <button role="tab" aria-selected="true" data-cx="claude">Claude Code</button>
+          <button role="tab" aria-selected="false" data-cx="codex">Codex</button>
+          <button role="tab" aria-selected="false" data-cx="json">Cursor · Gemini · Claude Desktop</button>
+        </div>
+        <div class="cx-code" role="tabpanel">
+          <pre data-cxp="claude"><code>claude mcp add venq -- /Applications/Venq.app/Contents/MacOS/ctx mcp</code></pre>
+          <pre data-cxp="codex" hidden><code>codex mcp add venq -- /Applications/Venq.app/Contents/MacOS/ctx mcp</code></pre>
+          <pre data-cxp="json" hidden><code>{
+  "mcpServers": {
+    "venq": {
+      "command": "/Applications/Venq.app/Contents/MacOS/ctx",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre>
+          <button class="cx-copy" type="button" data-i18n="cx.copy">Copy</button>
+        </div>
+        <p class="cx-note" data-i18n="cx.note">macOS path shown. On Windows, Connect all in the app writes the right path for you.</p>
+        <div class="cx-tools">
+          <div><code>venq_context</code><span data-i18n="cx.t1">Project memory for the task at hand</span></div>
+          <div><code>venq_remember</code><span data-i18n="cx.t2">Saves a decision for every AI</span></div>
+          <div><code>venq_search</code><span data-i18n="cx.t3">Finds earlier decisions</span></div>
+          <div><code>venq_security_scan</code><span data-i18n="cx.t4">Local scan, secrets masked</span></div>
+          <div><code>venq_notify</code><span data-i18n="cx.t5">Pings your phone when work ends</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="phone" class="dark" data-dark>
+  <div class="wrap cx-grid">
+    <div>
+      <p class="num mono scramble">05 · Phone</p>
+      <h2 class="reveal" data-i18n-html="ph.h">Walk away. <em>Your phone will tell you.</em></h2>
+      <p class="sub reveal" data-i18n="ph.s">When a long AI task ends, needs your answer, or a scan finds a critical issue, a short push lands on your phone. Free, no account.</p>
+      <ol class="cx-steps dark-steps reveal">
+        <li><b data-i18n="ph.1h">Turn it on</b><span data-i18n="ph.1p">In venQ press Connect your phone. You get a private, random channel just for you.</span></li>
+        <li><b data-i18n="ph.2h">Install ntfy</b><span data-i18n="ph.2p">Get the free ntfy app on iPhone or Android and subscribe to your channel.</span></li>
+        <li><b data-i18n="ph.3h">Done</b><span data-i18n="ph.3p">Claude, Codex and the other tools call venq_notify when a job ends. Only a short summary is sent: never code, file paths or keys.</span></li>
+      </ol>
+    </div>
+    <div class="phone reveal" aria-hidden="true">
+      <div class="phone-in">
+        <div class="phone-time">09:41</div>
+        <div class="ph-v">
+          <div class="ph-n"><span class="ic">V</span><div><b data-i18n="ph.n1">Claude finished the task</b><span data-i18n="ph.n1b">Login page done, 12 tests passing.</span></div><time data-i18n="nw.5t">now</time></div>
+          <div class="ph-n"><span class="ic">V</span><div><b data-i18n="ph.n2">Codex needs your answer</b><span data-i18n="ph.n2b">Which payment provider should I use?</span></div><time>4m</time></div>
+          <div class="ph-n"><span class="ic">V</span><div><b data-i18n="nw.5c">api — 1 critical issue</b><span data-i18n="nw.5d">Open venQ and press Fix.</span></div><time>12m</time></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="privacy" class="light">
   <div class="wrap split">
     <div>
-      <p class="num mono scramble">04 · Privacy</p>
+      <p class="num mono scramble">06 · Privacy</p>
       <h2 class="reveal" data-i18n-html="pr.h">Your code stays <em>on your machine.</em></h2>
       <p class="sub reveal" style="margin-bottom:0" data-i18n="pr.s">venQ is local-first infrastructure. The web only handles your licence; never your projects.</p>
     </div>
@@ -705,7 +837,7 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
 <section id="install" class="dark" data-dark>
   <div class="wrap split">
     <div>
-      <p class="num mono scramble">05 · Developer preview</p>
+      <p class="num mono scramble">07 · Developer preview</p>
       <h2 class="reveal" data-i18n-html="in.h">Two minutes to <em>your first handoff.</em></h2>
       <p class="sub reveal" style="margin-bottom:0" data-i18n="in.s">Download without signing up. The app asks you to sign in once on first launch, so your licence and devices stay tied to you.</p>
     </div>
@@ -722,7 +854,7 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
 
 <section id="pricing" class="light">
   <div class="wrap">
-    <p class="num mono scramble">06 · Pricing</p>
+    <p class="num mono scramble">08 · Pricing</p>
     <h2 class="reveal" data-i18n-html="pc.h">Start free. <em>Pay monthly when it earns its keep.</em></em></h2>
     <p class="sub reveal" data-i18n="pc.s">One use is one project scanned, fixed or handed off. Use your own AI tools and keys; we never bill model usage.</p>
     <div class="plans">
@@ -793,7 +925,7 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
         <p class="fmeta" data-i18n="ft.os">macOS and Windows · Linux next</p>
       </div>
       <nav aria-labelledby="fc1"><h3 id="fc1" data-i18n="ft.c1">Product</h3>
-        <a href="#new" data-i18n="nav.new">What's new</a><a href="#memory" data-i18n="nav.memory">Memory</a><a href="#security" data-i18n="nav.security">Security</a><a href="#integrations" data-i18n="nav.integrations">Integrations</a><a href="#pricing" data-i18n="nav.pricing">Pricing</a></nav>
+        <a href="#new" data-i18n="nav.new">What's new</a><a href="#memory" data-i18n="nav.memory">Memory</a><a href="#security" data-i18n="nav.security">Security</a><a href="#integrations" data-i18n="nav.integrations">Integrations</a><a href="#connect" data-i18n="nav.connect">MCP</a><a href="#phone" data-i18n="nav.phone">Phone</a><a href="#pricing" data-i18n="nav.pricing">Pricing</a></nav>
       <nav aria-labelledby="fc2"><h3 id="fc2" data-i18n="ft.c2">Get started</h3>
         <a href="guide.html" data-i18n="ft.guide">Install guide</a><a href="account.html" data-i18n="ft.acct">Sign in / account</a><a href="#demo" data-i18n="ft.demo">Product demo</a><a href="#install" data-i18n="ft.first">First handoff</a></nav>
       <nav aria-labelledby="fc3"><h3 id="fc3" data-i18n="ft.c3">Trust</h3>
@@ -877,10 +1009,10 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
   const TR = {
     "skip":"İçeriğe geç",
     "nav.memory":"Hafıza","nav.security":"Güvenlik","nav.integrations":"Entegrasyonlar","nav.privacy":"Gizlilik","nav.pricing":"Fiyat","nav.docs":"Doküman","nav.cta":"venQ'i edin",
-    "hero.tag":"YENİ","hero.pill":"Proje röntgeni, harita, tasarruf sayacı ve telefon bildirimleri geldi",
+    "hero.tag":"YENİ","hero.pill":"Her AI için MCP, düşük token modu ve telefon bildirimleri geldi",
     "nav.new":"Yenilikler",
     "nw.h":"Proje hafızan artık <em>kendiliğinden doluyor.</em>",
-    "nw.s":"macOS ve Windows için en güncel venQ'de beş yeni özellik. Güncellemek için yeniden indirmen yeterli; kasan ve projelerin olduğu gibi kalır.",
+    "nw.s":"macOS ve Windows için en güncel venQ'de yedi yeni özellik. Güncellemek için yeniden indirmen yeterli; kasan ve projelerin olduğu gibi kalır.",
     "nw.rel":"Yayında · macOS ve Windows",
     "nw.1k":"Proje röntgeni","nw.1h":"İlk günden dolu hafıza, tek kelime yazmadan.",
     "nw.1p":"venQ bir projeyle ilk tanıştığında klasörü okur ve başlangıç hafızası çıkarır: teknoloji, komutlar, mimari, giriş noktaları ve dikkat edilmesi gereken dosyalar. Bağlı her AI bunu ilk mesajda görür.",
@@ -920,6 +1052,7 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
     "sec.a5":"Güvenilmeyen girdinin araç çağrısına dönüşmesi, aşırı araç yetkisi, hassas bağlam paylaşımı ve eksik çıktı doğrulaması.",
     "sec.a6":"Bulguları birleştirir, tekrarları ayıklar. Önem, güven, etki ve doğrulama durumu; SARIF olarak dışa aktarılır.",
     "ag.scope":"Kapsam","ag.net":"Ağ","ag.mode":"Mod","ag.ro":"salt okunur",
+    "nav.connect":"MCP","nav.phone":"Telefon","nw.5go":"Nasıl çalışır","nw.6k":"Düşük token modu","nw.6h":"Daha az bağlam, aynı cevaplar.","nw.6p":"Her AI yalnızca göreve ait kayıtları, senin belirlediğin token bütçesi içinde alır. Sabitlenmiş kurallar ve teknoloji yığını hep gelir.","nw.6a":"Sabit kurallar · yığın","nw.6b":"Görevle ilgili notlar","nw.6c":"Eski, ilgisiz notlar","nw.6in":"dahil","nw.6out":"dışarıda","nw.6d":"Bütçe: varsayılan 1.500 token · istediğin zaman değiştir","nw.7k":"Her AI için MCP","nw.7h":"Claude, Codex, Cursor: tek hafıza.","nw.7p":"Hepsini tek tıkla bağla. Bir AI'ın verdiği kararı sonraki zaten bilir.","nw.7go":"Araçlarını bağla","cx.h":"Tek hafıza, <em>her AI'a bağlı.</em>","cx.s":"venQ kendi MCP sunucusuyla gelir. Claude, Codex, Cursor, Gemini ya da herhangi bir MCP istemcisine bağla; hepsi aynı proje hafızasını okur ve yazar.","cx.1h":"Uygulamada tek tık","cx.1p":"venQ'yu aç, AI araçları bölümünde Hepsini bağla'ya bas. venQ bilgisayarındaki araçları bulur ve kendini ekler.","cx.2h":"Ya da terminalde tek satır","cx.2p":"Sağdan aracını seç, komutu ya da ayarı kopyala.","cx.3h":"Çalışmaya başla","cx.3p":"AI işe venq_context ile başlar, kararları venq_remember ile kaydeder. Bağladıktan sonra aracı bir kez yeniden başlat.","cx.copy":"Kopyala","cx.note":"macOS yolu gösteriliyor. Windows'ta uygulamadaki Hepsini bağla doğru yolu senin için yazar.","cx.t1":"Görev için proje hafızası","cx.t2":"Kararı her AI için kaydeder","cx.t3":"Önceki kararları bulur","cx.t4":"Yerel tarama, sırlar maskeli","cx.t5":"İş bitince telefonuna haber verir","ph.h":"Bilgisayardan kalk. <em>Telefonun haber verir.</em>","ph.s":"Uzun bir AI görevi bittiğinde, senden cevap beklediğinde ya da tarama kritik bir açık bulduğunda telefonuna kısa bir bildirim gelir. Ücretsiz, hesap gerekmez.","ph.1h":"Aç","ph.1p":"venQ'da Telefonunu bağla'ya bas. Yalnızca sana ait, rastgele ve gizli bir kanal oluşur.","ph.2h":"ntfy'yi kur","ph.2p":"iPhone ya da Android'e ücretsiz ntfy uygulamasını kur ve kanalına abone ol.","ph.3h":"Bitti","ph.3p":"Claude, Codex ve diğer araçlar iş bitince venq_notify çağırır. Yalnızca kısa bir özet gider: kod, dosya yolu ya da anahtar asla.","ph.n1":"Claude görevi bitirdi","ph.n1b":"Giriş sayfası hazır, 12 test geçti.","ph.n2":"Codex cevabını bekliyor","ph.n2b":"Hangi ödeme sağlayıcısını kullanayım?",
     "int.h":"Zaten arasında gidip geldiğin <em>araçlarla çalışır.</em>","int.s":"Tek tıkla proje hafızan her aracın kendi kural dosyasına yazılır. Bağlı araçlar MCP üzerinden hafızayı canlı okur ve günceller.",
     "int.t0":"Araç","int.t1":"Hafıza aktarımı","int.t2":"Canlı hafıza (MCP)","int.live":"Çalışıyor","int.rule":"Kendi kural dosyası","int.block":"Paylaşılan dosyada kendi bölümü",
     "int.na":"Gerekmez","int.copy":"Kopyala ve yapıştır","int.next":"Sırada: tarayıcı eklentisi",
@@ -939,7 +1072,7 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
     "ft.c1":"Ürün","ft.c2":"Başla","ft.c3":"Güven","ft.guide":"Kurulum kılavuzu","ft.acct":"Giriş / hesap","ft.demo":"Ürün demosu","ft.first":"İlk aktarım",
     "ft.enc":"Şifreli kasa senin bilgisayarında","ft.nocode":"Kodun asla yüklenmez","ft.c4":"İletişim","ft.sup":"Destek","ft.contact":"Soru, geri bildirim ve iş birlikleri","ft.rights":"Tüm hakları saklıdır.","ft.top":"Başa dön"
   };
-  const NUMS_TR = ["01 · Hafıza","Yeni · Aralık güncellemesi","02 · Güvenlik ajanları","03 · Entegrasyonlar","04 · Gizlilik","05 · Geliştirici önizlemesi","06 · Fiyat"];
+  const NUMS_TR = ["01 · Hafıza","Yeni · Aralık güncellemesi","02 · Güvenlik ajanları","03 · Entegrasyonlar","04 · MCP","05 · Telefon","06 · Gizlilik","07 · Geliştirici önizlemesi","08 · Fiyat"];
   const nums = [...document.querySelectorAll(".num")];
   const NUMS_EN = nums.map(n => n.textContent);
 
@@ -1011,6 +1144,18 @@ html.has-intro .hero h1.go .hw{animation-delay:calc(var(--d) + 1.9s)}
     const u = { chatgpt: `https://chatgpt.com/?q=${e}`, claude: `https://claude.ai/new?q=${e}`, perplexity: `https://www.perplexity.ai/search/new?q=${e}` };
     document.querySelectorAll("[data-ask]").forEach((a) => (a.href = u[a.dataset.ask]));
   }
+  // ---------- MCP connect tabs ----------
+  document.querySelectorAll("[data-cx]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-cx]").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+    document.querySelectorAll("[data-cxp]").forEach(p => p.hidden = p.dataset.cxp !== b.dataset.cx);
+  }));
+  const cxCopy = document.querySelector(".cx-copy");
+  if (cxCopy) cxCopy.addEventListener("click", async () => {
+    const code = document.querySelector("[data-cxp]:not([hidden]) code").textContent;
+    try { await navigator.clipboard.writeText(code); cxCopy.textContent = lang === "tr" ? "Kopyalandı" : "Copied"; cxCopy.classList.add("ok"); }
+    catch (_) { cxCopy.textContent = lang === "tr" ? "Seçip kopyala" : "Select to copy"; }
+    setTimeout(() => { cxCopy.textContent = t("cx.copy"); cxCopy.classList.remove("ok"); }, 1600);
+  });
   // ---------- language ----------
   const toggle = document.getElementById("demoToggle");
   function setLang(l) {
