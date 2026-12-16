@@ -1,15 +1,15 @@
 {
-  "version": "0.2.5",
-  "notes": "Ba\u011fla arac\u0131n uygulamas\u0131n\u0131 a\u00e7ar, ara\u00e7 ba\u015f\u0131na az token, cevapta venQ durum sat\u0131r\u0131",
-  "pub_date": "2026-12-16T10:25:53Z",
+  "version": "0.2.6",
+  "notes": "Ara\u00e7ta venQ ba\u011flant\u0131 notu, ara\u00e7 ba\u015f\u0131na \u00f6l\u00e7\u00fclen token verileri",
+  "pub_date": "2026-12-16T10:53:08Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRNXdQZTk4cGFHeEhONVQvQkxkWXo2V09aL0wxQnJwU3NSQ3RkOFNWcTZPRkYrNm5KaG9FdTkrNnN2bmdZaXRleTZkZWlIZnFHcDBuK2N2bitIbWlncHB5dFBMUXhQc1FvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDE2NzUzCWZpbGU6VmVucS0wLjIuNS1tYWNvcy1hcm02NC5hcHAudGFyLmd6ClRMZU9xOUV0V1NpMlo5ZkZrcVh2TTkyaVhBRGxTVkdiM3pkanNyK3BoencwbUFKcVdtUGthZzRBdjNmRVY5QmFPRHpxYnhRa0hJbFVkSTdxZDFoV0JnPT0K",
-      "url": "https://getvenqai.com/updates/Venq-0.2.5-macos-arm64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRNXdQZTk4cGFHeE1VMHNnb29LWlp4bE1ENjhuNm9kTURWZDUvMTRLY0lKV3VmQjdtTjFiN0xzQkJFcXRvdFp1dHVmVVplZjZnV3drWCtyQUtZNUtTSEsybEdLYkk0ckFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDE4Mzg3CWZpbGU6VmVucS0wLjIuNi1tYWNvcy1hcm02NC5hcHAudGFyLmd6CnZWeTdtaHBtM3hCVjdDZzZCZ1B6QjVwT0M0a2JwQzZZb3F2MFJqTFM1dmkzcllZZVpiL1BRakovaTRmaU5rVHF3QWRhSDRhejJFL3lOKzE5c2owQ0J3PT0K",
+      "url": "https://getvenqai.com/updates/Venq-0.2.6-macos-arm64.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRNXdQZTk4cGFHeE11ZDZXTThzNkFnSDh6TjhlY0V0VXVxcTFBSjR1QVB2NFU1UzhWVm5BQjliY1kxR2ZGTHhtOGF4SGxqYnRscFZsNUE2cTkxbkZVanpYZVhVbXk2RHdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDE2NzUzCWZpbGU6VmVucS0wLjIuNS13aW5kb3dzLXg2NC1zZXR1cC5leGUKMDIvSUliaGV2MFI0ZzZiRGlTRUVDLzlmTnBkdXZPWk9NR1pLOHkrQXFETHFVdUFwUkhpL2ErNWUrd2MvV2U0d2Y3S1kwSTZ6b1puNjlRNStzaHdjQ3c9PQo=",
-      "url": "https://getvenqai.com/updates/Venq-0.2.5-windows-x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRNXdQZTk4cGFHeFBEN0NxMTlrYjN5SGEzVjd6eGFOdmJQT1drbmcrMS9LTCtNRVA0bnRLSW90QVRsdTZmMEVqbE9RV1lYSjNxZndyWk5ZOVBaaEZ0aHRxbHJ1a0drQVFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDE4Mzg4CWZpbGU6VmVucS0wLjIuNi13aW5kb3dzLXg2NC1zZXR1cC5leGUKTUFManNFcHNjcHdzaGhVQnJ2OERrRVF2MnBvYjN5d2w2WFZXNkQ4NC9KSG5HVG1iRHprWEdmL3ZxTEE1eTBOVmlNRHhKeUNGVGpRVUNNYk5RWno2QUE9PQo=",
+      "url": "https://getvenqai.com/updates/Venq-0.2.6-windows-x64-setup.exe"
     }
   }
 }
