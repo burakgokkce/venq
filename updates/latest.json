@@ -1,15 +1,15 @@
 {
-  "version": "0.2.7",
-  "notes": "iMessage ve WhatsApp bildirimleri, kaydedince onay mesaj\u0131",
-  "pub_date": "2026-12-16T11:10:45Z",
+  "version": "0.2.8",
+  "notes": "Ba\u011fla sonras\u0131 ba\u011flant\u0131 do\u011frulamas\u0131, macOS bildirimi, yeniden ba\u015flat d\u00fc\u011fmesi",
+  "pub_date": "2026-12-16T11:22:32Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRNXdQZTk4cGFHeEJtMzZ6RTRGcTBXRjUrczI1SVZ0WEo4cUp2WWs2elgrek40ZlZKbGx6L0ZMajJ5c250WXowWTJIbjhHblZMdllDTmlhQVNTNXdGQzVtOXBkc2JrVFFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDE5NDQ1CWZpbGU6VmVucS0wLjIuNy1tYWNvcy1hcm02NC5hcHAudGFyLmd6CnY3SXd1Ym1melBoQ0lVc1hSWkFzUGI3R2dYMHFLMVlIMWJ3ZEo5OUNZcDlMZDM2N2RtdDBtN1dhZzBBK0VPUzFCMWMxeThzdkVsR2hUNXoxZVpjRUR3PT0K",
-      "url": "https://getvenqai.com/updates/Venq-0.2.7-macos-arm64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRNXdQZTk4cGFHeExmS1g5aHRQNDM3c2NvYnp5VmZaK3pRaVZNaFIzVDlxU2FVZmRNTzU1NXBCNE5rZWo1Yzl4TXV0MFBiTDBoK3Z6SFBsOG42SjlLZWJjM1RDQzBGNWc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDIwMTUxCWZpbGU6VmVucS0wLjIuOC1tYWNvcy1hcm02NC5hcHAudGFyLmd6CnhrSmdWOGkwZk9NU2RNV1ZoRmJuL1BtS0lXdyticUVXOWwxenkybDA3SU5Uamx4aWJkbSthczVFZWxaT3p5RHhUWWV0dTA3Z0xBWURiWHhrbUEwS0NRPT0K",
+      "url": "https://getvenqai.com/updates/Venq-0.2.8-macos-arm64.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRNXdQZTk4cGFHeEMrbThVTjh1anVwUnhPQytMbGNXRXErcEhiVGZ3US9QcG56cjFVeTJoUjJnUW9rSWFab2VRa3YrSTRTWTQzZ0JwY24yTFo2RVFIb1o1VlF0UlZBMmd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDE5NDQ1CWZpbGU6VmVucS0wLjIuNy13aW5kb3dzLXg2NC1zZXR1cC5leGUKdUlpVlFEdW85WnB0N2FNOEhlMVJlVHdUdXJiMjgwcVFlTXpSL2JjcTBWMHRYSWloUDJyZGZXZ3FWUHltVGcrcWtHczlpelZURXFKMUlSUVBWYkxFQXc9PQo=",
-      "url": "https://getvenqai.com/updates/Venq-0.2.7-windows-x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRNXdQZTk4cGFHeE1tcjhtVFo2RlUwczBVTGpvYTRWS3JIRSs1WDM0RG9VaS9OdnNXWHZKeVZCSkJmYjZ2aTJtV2ExK3E2RFJZbCtOVVhpREwyK1hLRVUvVjZFaHpnVXdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDIwMTUyCWZpbGU6VmVucS0wLjIuOC13aW5kb3dzLXg2NC1zZXR1cC5leGUKZ29LZEpEQjRWbVYwQnlnTVU2Z1NsQXUyRFR4VEQ2SzhpajZFUitTNmgvZFpOV2dkUVlER3Z3dDZNbHl1SDd6cWVob1FkUVM4a05Kb0hHdDE2Z3ZDQ0E9PQo=",
+      "url": "https://getvenqai.com/updates/Venq-0.2.8-windows-x64-setup.exe"
     }
   }
 }
