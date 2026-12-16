@@ -1,15 +1,15 @@
 {
-  "version": "0.2.2",
-  "notes": "Mac: Apple onayl\u0131 (notarize) s\u00fcr\u00fcm, a\u00e7\u0131l\u0131\u015f uyar\u0131s\u0131 yok",
-  "pub_date": "2026-12-15T21:27:40Z",
+  "version": "0.2.3",
+  "notes": "Windsurf ve Kiro ba\u011flant\u0131s\u0131, yenilenen ana ekran",
+  "pub_date": "2026-12-16T09:17:36Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRNXdQZTk4cGFHeE9NN1QrV0VOZW5FWW1uQ0NxNWFabFpxRUk0Mnk3M0l6cjIzRmJnbTJNMmZYcDYvZTNaUFRKVTF2d3gxSWVmT04rUExVdkc0MHByMUhEblQzNHV6U1F3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzcwMDU5CWZpbGU6VmVucS0wLjIuMi1tYWNvcy1hcm02NC5hcHAudGFyLmd6CkxiWlgxUlpuSmlWM1pmcEVJYktRRFBZRnk2YTN5VWNLcytLaW5tWFV4cXNqeEJrNlJJWC8wTWRXek9wT05kTWpHYzFJMTFzNUV1bXdzZUJmL2RMK0FnPT0K",
-      "url": "https://getvenqai.com/updates/Venq-0.2.2-macos-arm64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRNXdQZTk4cGFHeEdyeFRCcDA4RG9zcElhek1XR0NUUWdvNFUvQkV5RElNQkU3b0pmdDAwSzdCTWZodmR0UXJMUG4yMDUwazhza1NXTXhWa1Zlek5zZmExc2JBOEtPR1FzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDEyNjU2CWZpbGU6VmVucS0wLjIuMy1tYWNvcy1hcm02NC5hcHAudGFyLmd6CnNJMXVaY1RuSWpzMGJSKzBKNDV2dEZZYVBnNDh2RFIrQ3JGUjhnYXVlNUNNT2tzMWRRMllVNFFEWXpySEJzWENWZW1SU3pmeWxrR3VhRGFudVdYa0FnPT0K",
+      "url": "https://getvenqai.com/updates/Venq-0.2.3-macos-arm64.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRNXdQZTk4cGFHeENyY3YySGN6cCtzRkxsSWQ2NGVZV0RIWTErcnBXRmhzVVh2c2xDaUU4eUFLeXk5THR3L00yTTFHN1BidmRhNWF3Q3lsaGZ5MFVaV3ZuQXY3M0ZLOVFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzcwMDU5CWZpbGU6VmVucS0wLjIuMi13aW5kb3dzLXg2NC1zZXR1cC5leGUKUzFINHdkbG1PcGU1ekN4MFc3UmJQeUppWlhMbDFEalZVY0JZVE5sNFJtL2pxcndSbktPbVNTS1ZCR0tpTmp4YlpEVjdFOCt0SCt5TE5FbnEvVXhUQlE9PQo=",
-      "url": "https://getvenqai.com/updates/Venq-0.2.2-windows-x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRNXdQZTk4cGFHeFBzT2ZWYkpIRm1tcm5Qak5JRmpIOUZrK2d3MDdkQlFudGsyQ1QzUDlHUy9EcG90dDgzRUM0OVVrTE1UdjY2M1Z1NmdKa29IUkFISFN2RFpOblk3V3dBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDEyNjU2CWZpbGU6VmVucS0wLjIuMy13aW5kb3dzLXg2NC1zZXR1cC5leGUKdUlEMXVGVmpJTkZKRlNiVXZSTXpvaGtpeDgxMjU2dCtGTG5rdmtLbmViQkRxb1hRTVZhaTMyN2huT2xsT2pORWRoUDNqUmk4RHZVaEtkTVkxaG0wREE9PQo=",
+      "url": "https://getvenqai.com/updates/Venq-0.2.3-windows-x64-setup.exe"
     }
   }
 }
