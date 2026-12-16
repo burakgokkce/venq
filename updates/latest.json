@@ -1,15 +1,15 @@
 {
-  "version": "0.2.4",
-  "notes": "Tek Claude ba\u011flant\u0131s\u0131 (Claude Code + Claude Desktop), az token anahtar\u0131 d\u00fczeltmesi",
-  "pub_date": "2026-12-16T09:56:46Z",
+  "version": "0.2.5",
+  "notes": "Ba\u011fla arac\u0131n uygulamas\u0131n\u0131 a\u00e7ar, ara\u00e7 ba\u015f\u0131na az token, cevapta venQ durum sat\u0131r\u0131",
+  "pub_date": "2026-12-16T10:25:53Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRNXdQZTk4cGFHeEFHbTlwWlhsQzhtVnVMUiszcWJ5YUlYNlA2OUo2K25CN2ZzNFcyb3JNNkozd1YxTUJyT1FRbWNHV1B5ZnZzZTBBc0Vxc0s0ZytmMzVYOEVkUzdVUFFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDE1MDA2CWZpbGU6VmVucS0wLjIuNC1tYWNvcy1hcm02NC5hcHAudGFyLmd6CjBRWnBEdVpsUmh4djFNK3FCWXF4QUpEb3JQYmV4Tyt1MjAvSlBVVmtWTUtacWhUWEp0cVJhRHNHNS9WeHZBcjc5YkpITnZnZjZOenRwbHVBb1NENUR3PT0K",
-      "url": "https://getvenqai.com/updates/Venq-0.2.4-macos-arm64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRNXdQZTk4cGFHeEhONVQvQkxkWXo2V09aL0wxQnJwU3NSQ3RkOFNWcTZPRkYrNm5KaG9FdTkrNnN2bmdZaXRleTZkZWlIZnFHcDBuK2N2bitIbWlncHB5dFBMUXhQc1FvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDE2NzUzCWZpbGU6VmVucS0wLjIuNS1tYWNvcy1hcm02NC5hcHAudGFyLmd6ClRMZU9xOUV0V1NpMlo5ZkZrcVh2TTkyaVhBRGxTVkdiM3pkanNyK3BoencwbUFKcVdtUGthZzRBdjNmRVY5QmFPRHpxYnhRa0hJbFVkSTdxZDFoV0JnPT0K",
+      "url": "https://getvenqai.com/updates/Venq-0.2.5-macos-arm64.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRNXdQZTk4cGFHeEZYbWpOVG1kU2t3ay9WU3dnRjJvWGFLNHBHUE1IQmZXeXp4MzU2Mm1iRUtPSC9aTDhDRkVEL3NDU2FZVUFBWUgwU0FpU1ZxU0ZqQnRnVXg3Y1Z3M3dJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDE1MDA2CWZpbGU6VmVucS0wLjIuNC13aW5kb3dzLXg2NC1zZXR1cC5leGUKTkswSGFoRW5tRVZMakZjU09MZXZ4dHdVNk43WWNEUENmcit3b3pZaU1CaTJqRjh4T2xPSUtZaVJEU29Qa0c4WU5mREtGekVWK3ArMHJkbG9icVk2QXc9PQo=",
-      "url": "https://getvenqai.com/updates/Venq-0.2.4-windows-x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRNXdQZTk4cGFHeE11ZDZXTThzNkFnSDh6TjhlY0V0VXVxcTFBSjR1QVB2NFU1UzhWVm5BQjliY1kxR2ZGTHhtOGF4SGxqYnRscFZsNUE2cTkxbkZVanpYZVhVbXk2RHdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDE2NzUzCWZpbGU6VmVucS0wLjIuNS13aW5kb3dzLXg2NC1zZXR1cC5leGUKMDIvSUliaGV2MFI0ZzZiRGlTRUVDLzlmTnBkdXZPWk9NR1pLOHkrQXFETHFVdUFwUkhpL2ErNWUrd2MvV2U0d2Y3S1kwSTZ6b1puNjlRNStzaHdjQ3c9PQo=",
+      "url": "https://getvenqai.com/updates/Venq-0.2.5-windows-x64-setup.exe"
     }
   }
 }
